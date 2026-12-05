@@ -1189,6 +1189,34 @@ index 0000000..e84bf39
 +
 +    return { maxBatchBytes, safeName, validBatch, hash, isFlick, version: 1 };
 +})();
+diff --git a/web/public/scripts/main.js b/web/public/scripts/main.js
+index 4883642..9887696 100644
+--- a/web/public/scripts/main.js
++++ b/web/public/scripts/main.js
+@@ -14,14 +14,10 @@ class PairDrop {
+             "scripts/util.js",
+             "scripts/network.js",
+             "scripts/ui.js",
+-            "scripts/libs/heic2any.min.js",
+             "scripts/libs/no-sleep.min.js",
+-            "scripts/libs/qr-code.min.js",
+-            "scripts/libs/zip.min.js"
++            "scripts/libs/qr-code.min.js"
+         ];
+ 
+-        this.registerServiceWorker();
+-
+         Events.on('beforeinstallprompt', e => this.onPwaInstallable(e));
+ 
+         this.persistentStorage = new PersistentStorage();
+@@ -34,6 +30,7 @@ class PairDrop {
+ 
+         this.initialize()
+             .then(_ => {
++                this.registerServiceWorker();
+                 console.log("Initialization completed.");
+             });
+     }
 diff --git a/web/public/scripts/network.js b/web/public/scripts/network.js
 index 4382597..b252278 100644
 --- a/web/public/scripts/network.js
@@ -1624,7 +1652,7 @@ index 1af7c37..4fcfc68 100644
          this.$themeAutoBtn.classList.add("selected");
          this.$themeLightBtn.classList.remove("selected");
 diff --git a/web/public/scripts/ui.js b/web/public/scripts/ui.js
-index 42da3bc..0b746ed 100644
+index 42da3bc..b219657 100644
 --- a/web/public/scripts/ui.js
 +++ b/web/public/scripts/ui.js
 @@ -390,10 +390,7 @@ class PeersUI {
@@ -1684,6 +1712,15 @@ index 42da3bc..0b746ed 100644
  
          Events.on('files-received', e => this._onFilesReceived(e.detail.peerId, e.detail.files, e.detail.imagesOnly, e.detail.totalSize));
          this._filesQueue = [];
+@@ -992,7 +986,7 @@ class ReceiveFileDialog extends ReceiveDialog {
+             downloadZipped = true;
+             try {
+                 let bytesCompleted = 0;
+-                zipper.createNewZipWriter();
++                await zipper.createNewZipWriter();
+                 for (let i=0; i<files.length; i++) {
+                     await zipper.addFile(files[i], {
+                         onprogress: (progress) => {
 @@ -1017,7 +1011,7 @@ class ReceiveFileDialog extends ReceiveDialog {
                  hours = hours.length < 2 ? "0" + hours : hours;
                  let minutes = now.getMinutes().toString();
@@ -1811,19 +1848,51 @@ index 42da3bc..0b746ed 100644
      }
  
      async _onCopy() {
+diff --git a/web/public/scripts/util.js b/web/public/scripts/util.js
+index 24e2626..b46f745 100644
+--- a/web/public/scripts/util.js
++++ b/web/public/scripts/util.js
+@@ -65,8 +65,18 @@ window.isMobile = window.iOS || window.android;
+ const zipper = (() => {
+ 
+     let zipWriter;
++    let scriptReady;
++    function ensureZipLibrary() {
++        scriptReady ??= pairDrop.loadScript('scripts/libs/zip.min.js').catch(error => {
++            scriptReady = undefined;
++            throw error;
++        });
++        return scriptReady;
++    }
++
+     return {
+-        createNewZipWriter() {
++        async createNewZipWriter() {
++            await ensureZipLibrary();
+             zipWriter = new zip.ZipWriter(new zip.BlobWriter("application/zip"), { bufferedWrite: true, level: 0 });
+         },
+         addFile(file, options) {
+@@ -93,6 +103,7 @@ const zipper = (() => {
+             }
+         },
+         async getEntries(file, options) {
++            await ensureZipLibrary();
+             return await (new zip.ZipReader(new zip.BlobReader(file))).getEntries(options);
+         },
+         async getData(entry, options) {
 diff --git a/web/public/service-worker.js b/web/public/service-worker.js
-index 3bfa858..2332d60 100644
+index 3bfa858..84e0986 100644
 --- a/web/public/service-worker.js
 +++ b/web/public/service-worker.js
 @@ -1,5 +1,5 @@
 -const cacheVersion = 'v1.11.3';
 -const cacheTitle = `pairdrop-cache-${cacheVersion}`;
-+const cacheVersion = 'az-preview-1';
++const cacheVersion = 'az-preview-2';
 +const cacheTitle = `azdrop-cache-${cacheVersion}`;
  const relativePathsToCache = [
      './',
      'index.html',
-@@ -10,6 +10,8 @@ const relativePathsToCache = [
+@@ -10,12 +10,13 @@ const relativePathsToCache = [
      'scripts/localization.js',
      'scripts/main.js',
      'scripts/network.js',
@@ -1832,6 +1901,12 @@ index 3bfa858..2332d60 100644
      'scripts/persistent-storage.js',
      'scripts/ui.js',
      'scripts/ui-main.js',
+     'scripts/util.js',
+     'scripts/worker/canvas-worker.js',
+-    'scripts/libs/heic2any.min.js',
+     'scripts/libs/no-sleep.min.js',
+     'scripts/libs/qr-code.min.js',
+     'scripts/libs/zip.min.js',
 diff --git a/web/public/styles/styles-main.css b/web/public/styles/styles-main.css
 index 32ffc46..093dab9 100644
 --- a/web/public/styles/styles-main.css

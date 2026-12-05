@@ -20,3 +20,11 @@ Three runs used 16 MiB per file between Chromium 145 contexts on the same GitHub
 | 3 | 0.5090 | 32.96 |
 
 Median **33.18 MB/s** and peak **34.84 MB/s**. MB/s uses decimal megabytes. These results apply to browser transfers on the CI host. The Nubia V70 Max and iPhone 12 comparison against the user's 40 MB/s Xender result and the 100+ MB/s stretch goal remain untested.
+
+## Additional checks after the prerelease
+
+- A [100-file Chromium batch](https://github.com/Mhd-Azeem/AzDrop/actions/runs/47530546985) produced a ZIP whose filenames and contents matched all 100 inputs.
+- The published web tarball downloaded successfully, matched the published SHA-256 checksum, and started with its bundled Node server. Its PWA manifest returned the AZ Drop name and standalone display mode.
+- A local Lighthouse audit on the downloaded release returned Performance 91, Accessibility 100, Best Practices 96 and SEO 100. This was a localhost Lighthouse run using headless Chromium, so it does not represent a hosted PageSpeed Insights score.
+- A controlled WebSocket smoke test confirmed that the preview rejects an unrelated Origin and advertises no WebSocket file fallback for an allowed Origin.
+- A targeted source scan found no credential matching the scanned GitHub, AWS or private-key signatures. The one private-key marker in the upstream Rust source is a string assertion in a certificate-generation test.

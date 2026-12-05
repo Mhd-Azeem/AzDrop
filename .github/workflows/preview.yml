@@ -52,8 +52,8 @@ jobs:
           AZ_COMMIT: ${{ github.sha }}
         run: |
           (cd dist && sha256sum -c SHA256SUMS)
-          if gh release view v1.0.0-alpha.1 >/dev/null 2>&1; then
+          if gh release view v1.0.0-alpha.2 >/dev/null 2>&1; then
             echo 'The preview tag already exists.'
             exit 0
           fi
-          gh release create v1.0.0-alpha.1 dist/* --prerelease --target "$AZ_COMMIT" --title "AZ Drop web preview" --notes "Verified WebRTC browser preview. Native installers, cross-protocol transfers, and production signaling are pending."
+          gh release create v1.0.0-alpha.2 dist/* --prerelease --target "$AZ_COMMIT" --title "AZ Drop web preview" --notes "Verified WebRTC browser preview. Native installers, cross-protocol transfers, and production signaling are pending."
