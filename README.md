@@ -6,7 +6,8 @@ This development preview combines a LocalSend-based native source tree and a Pai
 
 ## Run the web preview
 
-For the compact GitHub checkout, run `python3 -m pip install Pillow==13.0.0` and `bash tools/materialize.sh` once before building.
+For a GitHub checkout, run `python3 -m pip install Pillow==13.0.0` and `bash tools/materialize.sh` once before building.
+The web release archive already includes the materialized browser and server source. Start it with the commands below.
 
 Use Node.js 24. From the repository root:
 

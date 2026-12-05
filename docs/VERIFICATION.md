@@ -2,11 +2,21 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| Web protocol unit checks | Pass | Node's test runner validates safe filenames, batch limits, SHA-256 and flick thresholds. |
-| Web dependency audit | Pass on this run | npm reported zero vulnerabilities for the pinned runtime dependencies on 5 December 2026. |
-| Browser startup and signaling | Pass | Two Chromium contexts loaded the PWA and exchanged WebRTC offer and answer over the local signaling server. |
-| Chromium file-transfer smoke test | Blocked in this environment | ICE did not produce a connected data channel. The test harness remains in the repository for a runner that can exercise peer networking. |
-| Android, iOS and Windows native builds | Skipped | No Flutter/Rust platform toolchains, Windows or macOS runner, Android signing or Apple provisioning in the local environment. |
-| Remaining platform, security and load acceptance checks | Pending | No physical devices, remote deployment, production signaling, large-file tests, cross-protocol transfer or controlled load run. |
+| Web protocol checks | 7 passed | Node tests cover metadata, filenames, duplicates, SHA-256, digest mismatch, receiver approval and gesture thresholds. |
+| Web dependency audit | Pass | npm reported zero known vulnerabilities for the pinned runtime dependencies on 5 December 2026. |
+| Chromium transfer and save | Pass | [GitHub Actions run](https://github.com/Mhd-Azeem/AzDrop/actions/runs/47530012149) verified 1 KiB by flick, three 16 MiB transfers across both directions by button, and an empty file. It saved each download and compared SHA-256. |
+| Web bundle | Pass | CI generated the PWA/server archive and verified its SHA-256 checksum. |
+| Platform builds | See Actions | Separate workflows check an internal debug APK, an unsigned non-installable iOS app and an unsigned Windows installer. Android release signing and Apple provisioning are unavailable here. |
+| Remaining acceptance checks | Pending | Physical devices, offline hotspot, remote direct/relay, browser interoperability with native apps, Safari/Firefox/Edge, 100-session load, large-file streaming, full security review and PageSpeed. |
 
-No end-to-end network throughput was recorded. 40 MB/s is the user's comparison target and 100+ MB/s is a stretch goal. Neither is measured for AZ Drop.
+## Browser benchmark
+
+Three runs used 16 MiB per file between Chromium 145 contexts on the same GitHub Actions Ubuntu 24.04 x64 runner. WebRTC used encrypted data channels with no STUN/TURN server. The test ran on one machine without a Wi-Fi link. Time begins at receiver approval and ends when the receiver has verified the payload, before the separate browser save. All downloaded files matched the expected SHA-256.
+
+| Run | Elapsed seconds | MB/s |
+|---|---:|---:|
+| 1 | 0.4816 | 34.84 |
+| 2 | 0.5057 | 33.18 |
+| 3 | 0.5090 | 32.96 |
+
+Median **33.18 MB/s** and peak **34.84 MB/s**. MB/s uses decimal megabytes. These results apply to browser transfers on the CI host. The Nubia V70 Max and iPhone 12 comparison against the user's 40 MB/s Xender result and the 100+ MB/s stretch goal remain untested.
