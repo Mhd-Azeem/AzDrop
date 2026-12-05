@@ -798,6 +798,42 @@ index 9b7b663..1811034 100644
              VALUE "ProductVersion", VERSION_AS_STRING "\0"
          END
      END
+diff --git a/native/support/scripts/compile_windows_exe-inno.iss b/native/support/scripts/compile_windows_exe-inno.iss
+index 953df76..e7adcf7 100644
+--- a/native/support/scripts/compile_windows_exe-inno.iss
++++ b/native/support/scripts/compile_windows_exe-inno.iss
+@@ -11,17 +11,17 @@
+   #define ResultDir "D:\inno-result"
+ #endif
+ 
+-#define MyAppName "LocalSend"
+-#define MyAppVersion "1.19.0"
+-#define MyAppPublisher "Tien Do Nam"
+-#define MyAppURL "https://localsend.org"
++#define MyAppName "AZ Drop"
++#define MyAppVersion "1.0.0"
++#define MyAppPublisher "AZ TechNova"
++#define MyAppURL "https://github.com/Mhd-Azeem/AzDrop"
+ #define MyAppExeName "localsend_app.exe"
+ #define MyAppMsixHelper "localsend_msix_helper.msix"
+ 
+ [Setup]
+ ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
+ ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
+-AppId={{00809252-FEC6-448E-83B4-E7F55AE7E47D}
++AppId={{A3B6CA77-DF2A-44D8-9A15-123517F45525}
+ AppName={#MyAppName}
+ AppVersion={#MyAppVersion}
+ ;AppVerName={#MyAppName} {#MyAppVersion}
+@@ -35,7 +35,7 @@ DisableProgramGroupPage=yes
+ ;PrivilegesRequired=lowest
+ PrivilegesRequiredOverridesAllowed=dialog
+ OutputDir={#ResultDir}
+-OutputBaseFilename=localsend
++OutputBaseFilename=AZ-Drop-Windows-x64-unsigned
+ SetupIconFile={#PayloadDir}\logo.ico
+ UninstallDisplayIcon={app}\{#MyAppExeName}
+ Compression=lzma
 diff --git a/web/public/index.html b/web/public/index.html
 index 54c0df8..c9ee879 100644
 --- a/web/public/index.html
@@ -1104,10 +1140,10 @@ index 0000000..95e74ff
 +})();
 diff --git a/web/public/scripts/az-transfer.js b/web/public/scripts/az-transfer.js
 new file mode 100644
-index 0000000..e745341
+index 0000000..e84bf39
 --- /dev/null
 +++ b/web/public/scripts/az-transfer.js
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,45 @@
 +/* AZ Drop preview protocol additions to the PairDrop browser transport. */
 +const AzTransfer = (() => {
 +    const maxBatchBytes = 64 * 1024 * 1024;
@@ -1123,11 +1159,20 @@ index 0000000..e745341
 +    function validBatch(entries, total, verifyHashes = true) {
 +        if (!Array.isArray(entries) || entries.length < 1 || entries.length > maxFiles
 +            || !Number.isSafeInteger(total) || total < 0 || total > maxBatchBytes) return false;
++        const names = new Set();
 +        return entries.every(entry => entry && safeName(entry.name)
 +            && Number.isSafeInteger(entry.size) && entry.size >= 0 && entry.size <= maxBatchBytes
 +            && typeof (entry.mime ?? entry.type) === 'string' && (entry.mime ?? entry.type).length <= 127
-+            && (!verifyHashes || (typeof entry.sha256 === 'string' && /^[a-f0-9]{64}$/.test(entry.sha256))))
++            && (!verifyHashes || (typeof entry.sha256 === 'string' && /^[a-f0-9]{64}$/.test(entry.sha256)))
++            && addUniqueName(names, entry.name))
 +            && entries.reduce((sum, entry) => sum + entry.size, 0) === total;
++    }
++
++    function addUniqueName(names, name) {
++        const normal = name.normalize('NFC').toLowerCase();
++        if (names.has(normal)) return false;
++        names.add(normal);
++        return true;
 +    }
 +
 +    async function hash(file) {
@@ -1579,7 +1624,7 @@ index 1af7c37..4fcfc68 100644
          this.$themeAutoBtn.classList.add("selected");
          this.$themeLightBtn.classList.remove("selected");
 diff --git a/web/public/scripts/ui.js b/web/public/scripts/ui.js
-index 42da3bc..d8de619 100644
+index 42da3bc..048cf8a 100644
 --- a/web/public/scripts/ui.js
 +++ b/web/public/scripts/ui.js
 @@ -390,10 +390,7 @@ class PeersUI {
@@ -1620,6 +1665,91 @@ index 42da3bc..d8de619 100644
          }
          else if (text.length > 0) {
              Events.fire('send-text', {
+@@ -1017,7 +1008,7 @@ class ReceiveFileDialog extends ReceiveDialog {
+                 hours = hours.length < 2 ? "0" + hours : hours;
+                 let minutes = now.getMinutes().toString();
+                 minutes = minutes.length < 2 ? "0" + minutes : minutes;
+-                filenameDownload = `PairDrop_files_${year+month+date}_${hours+minutes}.zip`;
++                filenameDownload = `AZ_Drop_files_${year+month+date}_${hours+minutes}.zip`;
+             } catch (e) {
+                 console.error(e);
+                 downloadZipped = false;
+@@ -1040,7 +1031,7 @@ class ReceiveFileDialog extends ReceiveDialog {
+             if (!canShare) {
+                 this.$downloadBtn.innerText = Localization.getTranslation("dialogs.download-again");
+             }
+-            Events.fire('notify-user', Localization.getTranslation("notifications.download-successful", null, {descriptor: descriptor}));
++            Events.fire('notify-user', 'Download requested.');
+ 
+             // Prevent clicking the button multiple times
+             this.$downloadBtn.style.pointerEvents = "none";
+@@ -1048,41 +1039,23 @@ class ReceiveFileDialog extends ReceiveDialog {
+         };
+ 
+         document.title = files.length === 1
+-            ? `${ Localization.getTranslation("document-titles.file-received") } - PairDrop`
+-            : `${ Localization.getTranslation("document-titles.file-received-plural", null, {count: files.length}) } - PairDrop`;
++            ? `${ Localization.getTranslation("document-titles.file-received") } - AZ Drop`
++            : `${ Localization.getTranslation("document-titles.file-received-plural", null, {count: files.length}) } - AZ Drop`;
+         changeFavicon("images/favicon-96x96-notification.png");
+ 
+         Events.fire('set-progress', {peerId: peerId, progress: 1, status: 'process'})
+         this.show();
+ 
+-        setTimeout(() => {
+-            // wait for the dialog to be shown
+-            if (canShare) {
+-                this.$shareBtn.click();
+-            }
+-            else {
+-                this.$downloadBtn.click();
+-            }
+-        }, 500);
+-
+-        this.createPreviewElement(files[0])
+-            .then(canPreview => {
+-                if (canPreview) {
+-                    console.log('the file is able to preview');
+-                }
+-                else {
+-                    console.log('the file is not able to preview');
+-                }
+-            })
+-            .catch(r => console.error(r));
+     }
+ 
+     _downloadFilesIndividually(files) {
+         let tmpBtn = document.createElement("a");
+         for (let i=0; i<files.length; i++) {
+             tmpBtn.download = files[i].name;
+-            tmpBtn.href = URL.createObjectURL(files[i]);
++            const url = URL.createObjectURL(files[i]);
++            tmpBtn.href = url;
+             tmpBtn.click();
++            setTimeout(() => URL.revokeObjectURL(url), 60_000);
+         }
+     }
+ 
+@@ -1155,7 +1128,7 @@ class ReceiveRequestDialog extends ReceiveDialog {
+ 
+         this.$receiveTitle.innerText = transferRequestTitle;
+ 
+-        document.title =  `${transferRequestTitle} - PairDrop`;
++        document.title =  `${transferRequestTitle} - AZ Drop`;
+         changeFavicon("images/favicon-96x96-notification.png");
+ 
+         this.$acceptRequestBtn.removeAttribute('disabled');
+@@ -2146,8 +2119,8 @@ class ReceiveTextDialog extends Dialog {
+ 
+     _setDocumentTitleMessages() {
+         document.title = this._receiveTextQueue.length <= 1
+-            ? `${ Localization.getTranslation("document-titles.message-received") } - PairDrop`
+-            : `${ Localization.getTranslation("document-titles.message-received-plural", null, {count: this._receiveTextQueue.length + 1}) } - PairDrop`;
++            ? `${ Localization.getTranslation("document-titles.message-received") } - AZ Drop`
++            : `${ Localization.getTranslation("document-titles.message-received-plural", null, {count: this._receiveTextQueue.length + 1}) } - AZ Drop`;
+     }
+ 
+     async _onCopy() {
 diff --git a/web/public/service-worker.js b/web/public/service-worker.js
 index 3bfa858..2332d60 100644
 --- a/web/public/service-worker.js

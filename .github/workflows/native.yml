@@ -1,0 +1,79 @@
+name: Native build checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/preview]
+    paths: ['.github/workflows/native.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: android, runner: ubuntu-24.04}
+          - {platform: ios, runner: macos-15}
+          - {platform: windows, runner: windows-2025}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0
+      - run: bash tools/materialize.sh
+        shell: bash
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+      - name: Install pinned Rust toolchain
+        working-directory: native
+        run: rustup show
+      - name: Android tools
+        if: matrix.platform == 'android'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build Android debug APK for internal verification
+        if: matrix.platform == 'android'
+        working-directory: native/app
+        run: flutter build apk --debug
+      - name: Build unsigned iOS application
+        if: matrix.platform == 'ios'
+        working-directory: native/app
+        run: |
+          flutter build ios --release --no-codesign
+          ditto -c -k --keepParent build/ios/iphoneos/Runner.app AZ-Drop-iOS-unsigned-non-installable.zip
+      - name: Prepare Windows build helper
+        if: matrix.platform == 'windows'
+        working-directory: native
+        run: |
+          $makepri = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\makepri.exe' | Select-Object -Last 1
+          & $makepri.FullName new /pr support\build\msix\content /cf support\build\msix\priconfig.xml /mn support\build\msix\content\AppxManifest.xml /of support\build\msix\content\resources.pri /o
+          & 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\makeappx.exe' pack /o /d support\build\msix\content /nv /p app\windows\localsend_msix_helper.msix
+      - name: Build unsigned Windows x64 installer
+        if: matrix.platform == 'windows'
+        working-directory: native
+        run: |
+          Push-Location app
+          flutter build windows --release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+          $payload = Join-Path $env:RUNNER_TEMP "azdrop-inno"
+          New-Item -ItemType Directory -Force -Path $payload
+          Copy-Item app\build\windows\x64\runner\Release\* $payload -Recurse
+          Copy-Item app\windows\runner\resources\app_icon.ico (Join-Path $payload "logo.ico")
+          Copy-Item support\build\windows\x64\* $payload -Recurse
+          $result = Join-Path $PWD "windows-package"
+          iscc /DSkipSignTool /DSkipMsixHelper "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\compile_windows_exe-inno.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.platform }}-internal-verification
+          if-no-files-found: error
+          path: |
+            native/app/build/app/outputs/flutter-apk/app-debug.apk
+            native/app/AZ-Drop-iOS-unsigned-non-installable.zip
+            native/windows-package/AZ-Drop-Windows-x64-unsigned.exe

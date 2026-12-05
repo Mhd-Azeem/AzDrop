@@ -45,6 +45,7 @@ async function run() {
             await to.locator('#download-btn').click();
             const saved = await download;
             const seconds = (performance.now() - start) / 1000;
+            await to.keyboard.press('Escape');
             assert.equal(saved.suggestedFilename(), name);
             assert.equal(createHash('sha256').update(await readFile(await saved.path())).digest('hex'), expected);
             console.log(JSON.stringify({size, verified: true, flick, seconds, mbps: size / 1e6 / seconds}));
