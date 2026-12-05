@@ -28,7 +28,6 @@ async function run() {
             });
             const dialog = from.locator('#az-send');
             await dialog.waitFor({state: 'visible'});
-            const start = performance.now();
             if (flick) {
                 const bounds = await from.locator('#az-flick').boundingBox();
                 const x = bounds.x + bounds.width / 2;
@@ -40,15 +39,25 @@ async function run() {
             } else {
                 await dialog.getByRole('button', {name: 'Send', exact: true}).click();
             }
+            // Stamp both events on the receiver's monotonic clock.
+            await to.evaluate(() => {
+                window.azTiming = new Promise(resolve => {
+                    document.getElementById('accept-request').addEventListener('click', () => {
+                        const start = performance.now();
+                        window.addEventListener('files-received',
+                            () => resolve((performance.now() - start) / 1000), {once: true});
+                    }, {once: true, capture: true});
+                });
+            });
             await to.locator('#accept-request').click();
             const download = to.waitForEvent('download');
             await to.locator('#download-btn').click();
             const saved = await download;
-            const seconds = (performance.now() - start) / 1000;
-            await to.keyboard.press('Escape');
+            const seconds = await to.evaluate(() => window.azTiming);
+            await to.locator('#receive-file-dialog button[close]').click();
             assert.equal(saved.suggestedFilename(), name);
             assert.equal(createHash('sha256').update(await readFile(await saved.path())).digest('hex'), expected);
-            console.log(JSON.stringify({size, verified: true, flick, seconds, mbps: size / 1e6 / seconds}));
+            console.log(JSON.stringify({size, verified: true, flick, seconds, megabytesPerSecond: size / 1e6 / seconds}));
         }
         await transfer(sender, receiver, 1024, true);
         for (let index = 0; index < 3; index++) {

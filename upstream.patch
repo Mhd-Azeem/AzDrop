@@ -1624,7 +1624,7 @@ index 1af7c37..4fcfc68 100644
          this.$themeAutoBtn.classList.add("selected");
          this.$themeLightBtn.classList.remove("selected");
 diff --git a/web/public/scripts/ui.js b/web/public/scripts/ui.js
-index 42da3bc..048cf8a 100644
+index 42da3bc..0b746ed 100644
 --- a/web/public/scripts/ui.js
 +++ b/web/public/scripts/ui.js
 @@ -390,10 +390,7 @@ class PeersUI {
@@ -1665,7 +1665,26 @@ index 42da3bc..048cf8a 100644
          }
          else if (text.length > 0) {
              Events.fire('send-text', {
-@@ -1017,7 +1008,7 @@ class ReceiveFileDialog extends ReceiveDialog {
+@@ -747,7 +738,7 @@ class Dialog {
+             document.activeElement.blur();
+             window.blur();
+         }
+-        document.title = 'PairDrop | Transfer Files Cross-Platform. No Setup, No Signup.';
++        document.title = 'AZ Drop · Flick. Share. Connect.';
+         changeFavicon("images/favicon-96x96.png");
+         this.correspondingPeerId = undefined;
+     }
+@@ -893,6 +884,9 @@ class ReceiveFileDialog extends ReceiveDialog {
+ 
+         this.$downloadBtn = this.$el.querySelector('#download-btn');
+         this.$shareBtn = this.$el.querySelector('#share-btn');
++        Events.on('keydown', event => {
++            if (event.code === 'Escape' && this.isShown()) this.hide();
++        });
+ 
+         Events.on('files-received', e => this._onFilesReceived(e.detail.peerId, e.detail.files, e.detail.imagesOnly, e.detail.totalSize));
+         this._filesQueue = [];
+@@ -1017,7 +1011,7 @@ class ReceiveFileDialog extends ReceiveDialog {
                  hours = hours.length < 2 ? "0" + hours : hours;
                  let minutes = now.getMinutes().toString();
                  minutes = minutes.length < 2 ? "0" + minutes : minutes;
@@ -1674,7 +1693,7 @@ index 42da3bc..048cf8a 100644
              } catch (e) {
                  console.error(e);
                  downloadZipped = false;
-@@ -1040,7 +1031,7 @@ class ReceiveFileDialog extends ReceiveDialog {
+@@ -1040,7 +1034,7 @@ class ReceiveFileDialog extends ReceiveDialog {
              if (!canShare) {
                  this.$downloadBtn.innerText = Localization.getTranslation("dialogs.download-again");
              }
@@ -1683,7 +1702,7 @@ index 42da3bc..048cf8a 100644
  
              // Prevent clicking the button multiple times
              this.$downloadBtn.style.pointerEvents = "none";
-@@ -1048,41 +1039,23 @@ class ReceiveFileDialog extends ReceiveDialog {
+@@ -1048,41 +1042,23 @@ class ReceiveFileDialog extends ReceiveDialog {
          };
  
          document.title = files.length === 1
@@ -1730,7 +1749,29 @@ index 42da3bc..048cf8a 100644
          }
      }
  
-@@ -1155,7 +1128,7 @@ class ReceiveRequestDialog extends ReceiveDialog {
+@@ -1143,11 +1119,17 @@ class ReceiveRequestDialog extends ReceiveDialog {
+ 
+         this._parseFileData(displayName, connectionHash, request.header, request.imagesOnly, request.totalSize, badgeClassName);
+ 
+-        if (request.thumbnailDataUrl && request.thumbnailDataUrl.substring(0, 22) === "data:image/jpeg;base64") {
+-            let element = document.createElement('img');
+-            element.src = request.thumbnailDataUrl;
+-            this.$previewBox.appendChild(element)
++        const list = document.createElement('ul');
++        list.className = 'az-request-files';
++        for (const file of request.header) {
++            const item = document.createElement('li');
++            item.textContent = `${file.name} · ${this._formatFileSize(file.size)}`;
++            list.appendChild(item);
+         }
++        this.$previewBox.replaceChildren(list);
++        const destination = document.createElement('p');
++        destination.textContent = 'Save the verified files through your browser after receiving.';
++        this.$previewBox.appendChild(destination);
+ 
+         const transferRequestTitle= request.imagesOnly
+             ? Localization.getTranslation('document-titles.image-transfer-requested')
+@@ -1155,7 +1137,7 @@ class ReceiveRequestDialog extends ReceiveDialog {
  
          this.$receiveTitle.innerText = transferRequestTitle;
  
@@ -1739,7 +1780,27 @@ index 42da3bc..048cf8a 100644
          changeFavicon("images/favicon-96x96-notification.png");
  
          this.$acceptRequestBtn.removeAttribute('disabled');
-@@ -2146,8 +2119,8 @@ class ReceiveTextDialog extends Dialog {
+@@ -1175,16 +1157,10 @@ class ReceiveRequestDialog extends ReceiveDialog {
+     }
+ 
+     hide() {
+-        // clear previewBox after dialog is closed
+-        setTimeout(() => {
+-            this.$previewBox.innerHTML = '';
+-            this.$acceptRequestBtn.setAttribute('disabled', true);
+-        }, 300);
+-
+         super.hide();
+-
+-        // show next request
+-        setTimeout(() => this._dequeueRequests(), 300);
++        this.$previewBox.replaceChildren();
++        this.$acceptRequestBtn.setAttribute('disabled', true);
++        if (!this.isShown()) this._dequeueRequests();
+     }
+ }
+ 
+@@ -2146,8 +2122,8 @@ class ReceiveTextDialog extends Dialog {
  
      _setDocumentTitleMessages() {
          document.title = this._receiveTextQueue.length <= 1
@@ -1772,7 +1833,7 @@ index 3bfa858..2332d60 100644
      'scripts/ui.js',
      'scripts/ui-main.js',
 diff --git a/web/public/styles/styles-main.css b/web/public/styles/styles-main.css
-index 32ffc46..ed4bc35 100644
+index 32ffc46..093dab9 100644
 --- a/web/public/styles/styles-main.css
 +++ b/web/public/styles/styles-main.css
 @@ -666,7 +666,7 @@ x-dialog:not([show]) x-background {
@@ -1816,7 +1877,7 @@ index 32ffc46..ed4bc35 100644
      --text-color: var(--dt-text-color);
      --dialog-bg-color: var(--dt-dialog-bg-color);
      --bg-color: var(--dt-bg-color);
-@@ -1115,3 +1116,43 @@ See note here: https://developer.mozilla.org/en-US/docs/Web/CSS/user-select */
+@@ -1115,3 +1116,53 @@ See note here: https://developer.mozilla.org/en-US/docs/Web/CSS/user-select */
      user-select: text;
  }
  
@@ -1860,6 +1921,16 @@ index 32ffc46..ed4bc35 100644
 +@media (prefers-reduced-motion: reduce) {
 +    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 +}
++.az-request-files {
++    max-height: 9rem;
++    max-width: min(26rem, 70vw);
++    overflow: auto;
++    overflow-wrap: anywhere;
++    margin-inline: auto;
++    padding-inline-start: 1.3rem;
++}
++#receive-request-dialog .file-preview { flex-direction: column; }
++#receive-request-dialog .file-preview p { margin: 0.5rem 0; }
 diff --git a/web/server/index.js b/web/server/index.js
 index 9f5d7b8..0f070e8 100644
 --- a/web/server/index.js
