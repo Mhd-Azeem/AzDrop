@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - {platform: android, runner: ubuntu-24.04}
-          - {platform: ios, runner: macos-15}
+          - {platform: ios, runner: macos-26}
           - {platform: windows, runner: windows-2025}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
@@ -41,6 +41,11 @@ jobs:
         if: matrix.platform == 'android'
         working-directory: native/app
         run: flutter build apk --debug
+      - name: Check Xcode and iOS SDK
+        if: matrix.platform == 'ios'
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
       - name: Build unsigned iOS application
         if: matrix.platform == 'ios'
         working-directory: native/app
