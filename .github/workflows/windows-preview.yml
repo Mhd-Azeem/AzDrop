@@ -15,13 +15,15 @@ jobs:
         with:
           name: native-windows-internal-verification
           github-token: ${{ github.token }}
-          run-id: 47530100785
-          path: dist
+          run-id: 47530165259
+          path: native-artifact
       - name: Install and launch the unsigned AZ Drop preview
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $installer = Get-Item "dist/AZ-Drop-Windows-x64-unsigned.exe"
+          $entries = @(Get-ChildItem -LiteralPath native-artifact -Recurse -File -Filter "AZ-Drop-Windows-x64-unsigned.exe")
+          if ($entries.Count -ne 1) { throw "Expected one unsigned Windows installer, found $($entries.Count)" }
+          $installer = $entries[0]
           $target = Join-Path $env:RUNNER_TEMP "AZDropSmoke"
           $arguments = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$target`"")
           $run = Start-Process -FilePath $installer.FullName -ArgumentList $arguments -Wait -PassThru
@@ -35,6 +37,8 @@ jobs:
           $process.Refresh()
           if ($process.HasExited) { throw "AZ Drop exited during startup with $($process.ExitCode)" }
           Stop-Process -Id $process.Id
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Copy-Item -LiteralPath $installer.FullName -Destination dist
           $sha = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           Set-Content -Encoding ascii -NoNewline "dist/SHA256SUMS-Windows-x64.txt" "$sha  $($installer.Name)`n"
       - uses: actions/upload-artifact@v4

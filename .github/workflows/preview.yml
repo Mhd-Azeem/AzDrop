@@ -55,12 +55,14 @@ jobs:
           path: ios-artifact
       - name: Verify iOS archive format and bundle it with the checksums
         run: |
-          archive=ios-artifact/AZ-Drop-iOS-unsigned-non-installable.zip
+          mapfile -t archives < <(find ios-artifact -type f -name AZ-Drop-iOS-unsigned-non-installable.zip)
+          test "${#archives[@]}" -eq 1
+          archive=${archives[0]}
           unzip -tq "$archive"
           unzip -p "$archive" Runner.app/Info.plist > "$RUNNER_TEMP/azdrop-info.plist"
           test -s "$RUNNER_TEMP/azdrop-info.plist"
           unzip -p "$archive" Runner.app/Runner > "$RUNNER_TEMP/azdrop-ios-bin"
-          file "$RUNNER_TEMP/azdrop-ios-bin" | grep 'Mach-O 64-bit arm64'
+          file "$RUNNER_TEMP/azdrop-ios-bin" | grep -E 'Mach-O.*arm64'
           (cd dist && sha256sum -c SHA256SUMS)
           cp "$archive" dist/
           (cd dist && sha256sum AZ-Drop-* > SHA256SUMS)
