@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
+const { execFileSync } = require('node:child_process');
 const { readFile } = require('node:fs/promises');
 const { chromium } = require('playwright');
 
@@ -64,6 +65,26 @@ async function run() {
             await transfer(index === 1 ? receiver : sender, index === 1 ? sender : receiver, 16 * 1024 ** 2, false);
         }
         await transfer(receiver, sender, 0, false);
+
+        const batch = Array.from({length: 100}, (_, index) => ({
+            name: `batch-${index}.txt`,
+            mimeType: 'text/plain',
+            buffer: Buffer.from(`AZ Drop batch item ${index}`)
+        }));
+        await sender.locator('x-peer input[type=file]').first().setInputFiles(batch);
+        await sender.locator('#az-send').getByRole('button', {name: 'Send', exact: true}).click();
+        await receiver.locator('#accept-request').click();
+        const download = receiver.waitForEvent('download');
+        await receiver.locator('#download-btn').click();
+        const saved = await download;
+        assert.match(saved.suggestedFilename(), /^AZ_Drop_files_.*\.zip$/);
+        const path = await saved.path();
+        const entries = execFileSync('unzip', ['-Z1', path], {encoding: 'utf8'}).trim().split('\n');
+        assert.equal(entries.length, batch.length);
+        for (const file of batch) {
+            assert.deepEqual(execFileSync('unzip', ['-p', path, file.name]), file.buffer);
+        }
+        console.log('100-file batch saved and every entry matched.');
     } finally {
         await browser.close();
     }
