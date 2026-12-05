@@ -34,3 +34,52 @@ test('requires a fast intentional upward gesture', () => {
     assert(!az.isFlick(start, {x: 110, y: 10, time: 500}));
     assert(!az.isFlick(start, {x: 200, y: 10, time: 100}));
 });
+
+function receivingPeer() {
+    const events = [];
+    const modules = readFileSync('web/public/scripts/network.js', 'utf8');
+    const Peer = runInNewContext(protocol + '\n' + modules + '\nPeer;', {
+        Blob, File, crypto,
+        setTimeout() {},
+        Events: {fire: (name, detail) => events.push({name, detail})},
+        Localization: {getTranslation: key => key}
+    });
+    const peer = Object.create(Peer.prototype);
+    peer.sendJSON = message => events.push(message);
+    return {peer, events};
+}
+
+async function offer(peer, payload) {
+    const id = crypto.randomUUID();
+    const metadata = {
+        ...valid, size: payload.size, sha256: await az.hash(payload)
+    };
+    peer._onFilesTransferRequest({id, version: az.version, totalSize: metadata.size, header: [metadata]});
+    peer._respondToFileTransferRequest(true);
+    return {id, metadata};
+}
+
+test('receiver offers the original bytes only after approval and SHA-256 validation', async () => {
+    const {peer, events} = receivingPeer();
+    const original = new File(['original'], valid.name, {type: valid.mime});
+    const {id} = await offer(peer, original);
+    assert(events.some(message => message.name === 'files-transfer-request'));
+    await peer._onFileReceived(original);
+    const delivered = events.find(message => message.name === 'files-received');
+    assert.equal(await delivered.detail.files[0].text(), 'original');
+    assert(events.some(message => message.type === 'file-transfer-complete' && message.id === id));
+});
+
+test('receiver stops a mismatched digest and drops a repeated transfer ID', async () => {
+    const {peer, events} = receivingPeer();
+    const {id, metadata} = await offer(peer, new Blob(['hello']));
+    await peer._onFileReceived(new File(['HELLO'], valid.name));
+    assert(events.some(message => message.type === 'az-cancel' && message.id === id));
+    assert(!events.some(message => message.name === 'files-received'));
+    peer._onFilesTransferRequest({id, version: az.version, totalSize: 5, header: [metadata]});
+    assert(events.some(message => message.type === 'files-transfer-response' && message.accepted === false));
+});
+
+test('receiver rejects a batch with names that could overwrite after extraction', () => {
+    assert(!az.validBatch([valid, {...valid, name: valid.name.toUpperCase()}], 8));
+});

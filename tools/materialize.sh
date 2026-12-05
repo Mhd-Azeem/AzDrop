@@ -16,7 +16,19 @@ fetch_tree() {
     git -C "$work/$component" fetch -q --depth 1 "$url" "$revision"
     test "$(git -C "$work/$component" rev-parse FETCH_HEAD)" = "$revision"
     mkdir "$component"
-    git -C "$work/$component" archive FETCH_HEAD | tar -x -C "$component"
+    if [[ "${OSTYPE:-}" == msys* && "$component" == native ]]; then
+        # The upstream root changelog is a symlink. Windows runners can use a copy.
+        git -C "$work/$component" archive FETCH_HEAD | python -c '
+import sys, tarfile
+with tarfile.open(fileobj=sys.stdin.buffer, mode="r|") as source:
+    for member in source:
+        if member.name != "CHANGELOG.md":
+            source.extract(member, "native", filter="data")
+'
+        cp "$component/app/assets/CHANGELOG.md" "$component/CHANGELOG.md"
+    else
+        git -C "$work/$component" archive FETCH_HEAD | tar -x -C "$component"
+    fi
 }
 fetch_tree https://github.com/localsend/localsend.git 0b4639adc39535ced99478feb5f634c5022332a8 native
 fetch_tree https://github.com/schlagmichdoch/PairDrop.git 7874a7a7fea0bcd951114a9ac02ce52899113e31 web

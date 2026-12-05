@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [integration/preview]
-    paths: ['.github/workflows/native.yml']
+    paths: ['.github/workflows/native.yml', 'tools/materialize.sh']
 permissions:
   contents: read
 jobs:
