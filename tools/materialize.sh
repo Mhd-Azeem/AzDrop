@@ -16,7 +16,7 @@ fetch_tree() {
     git -C "$work/$component" fetch -q --depth 1 "$url" "$revision"
     test "$(git -C "$work/$component" rev-parse FETCH_HEAD)" = "$revision"
     mkdir "$component"
-    if [[ "${OSTYPE:-}" == msys* && "$component" == native ]]; then
+    if [[ "$component" == native && ( "${RUNNER_OS:-${OS:-}}" == Windows* || "${OSTYPE:-}" == msys* ) ]]; then
         # The upstream root changelog is a symlink. Windows runners can use a copy.
         git -C "$work/$component" archive FETCH_HEAD | python -c '
 import sys, tarfile
@@ -34,4 +34,4 @@ fetch_tree https://github.com/localsend/localsend.git 0b4639adc39535ced99478feb5
 fetch_tree https://github.com/schlagmichdoch/PairDrop.git 7874a7a7fea0bcd951114a9ac02ce52899113e31 web
 git apply --check upstream.patch
 git apply upstream.patch
-python3 tools/brand-icons.py
+python tools/brand-icons.py
