@@ -34,4 +34,8 @@ fetch_tree https://github.com/localsend/localsend.git 0b4639adc39535ced99478feb5
 fetch_tree https://github.com/schlagmichdoch/PairDrop.git 7874a7a7fea0bcd951114a9ac02ce52899113e31 web
 git apply --check upstream.patch
 git apply upstream.patch
+if [[ -f custom-native.patch ]]; then
+    git apply --check custom-native.patch
+    git apply custom-native.patch
+fi
 python tools/brand-icons.py

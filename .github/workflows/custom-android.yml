@@ -1,0 +1,44 @@
+name: Custom AZ Drop Android preview
+on:
+  push:
+    branches: [integration/custom-native]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+      - run: python -m pip install Pillow==13.0.0
+      - run: bash tools/materialize.sh
+      - name: Check customized Dart files
+        working-directory: native/app
+        run: |
+          flutter pub get
+          dart format lib/pages/tabs/az_drop_tab.dart lib/pages/home_page.dart lib/main.dart
+          dart analyze lib/pages/tabs/az_drop_tab.dart lib/pages/home_page.dart lib/main.dart
+      - name: Build the installable arm64 preview APK
+        working-directory: native/app
+        run: flutter build apk --debug --target-platform android-arm64 --build-name=1.0.0 --build-number=2
+      - name: Verify the APK archive and signature
+        run: |
+          mkdir apk
+          cp native/app/build/app/outputs/flutter-apk/app-debug.apk apk/AZ-Drop-Custom-Android-arm64.apk
+          unzip -tq apk/AZ-Drop-Custom-Android-arm64.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs apk/AZ-Drop-Custom-Android-arm64.apk
+          (cd apk && sha256sum AZ-Drop-Custom-Android-arm64.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: az-drop-custom-android-apk
+          path: apk/
+          if-no-files-found: error
