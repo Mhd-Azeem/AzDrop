@@ -40,7 +40,8 @@ jobs:
           New-Item -ItemType Directory -Path dist -Force | Out-Null
           Copy-Item -LiteralPath $installer.FullName -Destination dist
           $sha = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-          Set-Content -Encoding ascii -NoNewline "dist/SHA256SUMS-Windows-x64.txt" "$sha  $($installer.Name)`n"
+          $sumsPath = Join-Path $PWD "dist/SHA256SUMS-Windows-x64.txt"
+          [IO.File]::WriteAllText($sumsPath, "$sha  $($installer.Name)`n", [Text.Encoding]::ASCII)
       - uses: actions/upload-artifact@v4
         with:
           name: verified-windows-preview
