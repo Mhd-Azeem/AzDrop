@@ -1,0 +1,66 @@
+name: Verify Windows preview installer
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-preview.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-windows-internal-verification
+          github-token: ${{ github.token }}
+          run-id: 47530100785
+          path: dist
+      - name: Install and launch the unsigned AZ Drop preview
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $installer = Get-Item "dist/AZ-Drop-Windows-x64-unsigned.exe"
+          $target = Join-Path $env:RUNNER_TEMP "AZDropSmoke"
+          $arguments = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$target`"")
+          $run = Start-Process -FilePath $installer.FullName -ArgumentList $arguments -Wait -PassThru
+          if ($run.ExitCode -ne 0) { throw "Installer exited with $($run.ExitCode)" }
+          $app = Get-Item (Join-Path $target "localsend_app.exe")
+          if ($app.VersionInfo.ProductName -ne 'AZ Drop') { throw "Incorrect product identity" }
+          $unsigned = Get-AuthenticodeSignature $installer.FullName
+          if ($unsigned.Status -ne 'NotSigned') { throw "Unexpected installer signing status: $($unsigned.Status)" }
+          $process = Start-Process -FilePath $app.FullName -PassThru
+          Start-Sleep -Seconds 8
+          $process.Refresh()
+          if ($process.HasExited) { throw "AZ Drop exited during startup with $($process.ExitCode)" }
+          Stop-Process -Id $process.Id
+          $sha = (Get-FileHash $installer.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Encoding ascii -NoNewline "dist/SHA256SUMS-Windows-x64.txt" "$sha  $($installer.Name)`n"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-windows-preview
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-windows-preview
+          path: dist
+      - name: Publish validated unsigned Windows installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS-Windows-x64.txt)
+          for attempt in {1..12}; do
+            if gh release view v1.0.0-alpha.2 >/dev/null 2>&1; then break; fi
+            sleep 10
+          done
+          gh release upload v1.0.0-alpha.2 dist/AZ-Drop-Windows-x64-unsigned.exe dist/SHA256SUMS-Windows-x64.txt
+          gh release edit v1.0.0-alpha.2 --notes "Verified WebRTC browser preview, an unsigned Windows x64 installer, and an unsigned iOS archive for developer inspection. Windows may show a SmartScreen prompt. The iOS archive requires Apple signing and cannot be installed as delivered. A signed Android release, cross-protocol transfers, and production signaling are pending."
