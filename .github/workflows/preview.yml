@@ -40,11 +40,30 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: az-drop-web-preview
           path: dist
+      - name: Download the compiled unsigned iOS preview
+        uses: actions/download-artifact@v4
+        with:
+          name: native-ios-internal-verification
+          github-token: ${{ github.token }}
+          run-id: 47530165259
+          path: ios-artifact
+      - name: Verify iOS archive format and bundle it with the checksums
+        run: |
+          archive=ios-artifact/AZ-Drop-iOS-unsigned-non-installable.zip
+          unzip -tq "$archive"
+          unzip -p "$archive" Runner.app/Info.plist > "$RUNNER_TEMP/azdrop-info.plist"
+          test -s "$RUNNER_TEMP/azdrop-info.plist"
+          unzip -p "$archive" Runner.app/Runner > "$RUNNER_TEMP/azdrop-ios-bin"
+          file "$RUNNER_TEMP/azdrop-ios-bin" | grep 'Mach-O 64-bit arm64'
+          (cd dist && sha256sum -c SHA256SUMS)
+          cp "$archive" dist/
+          (cd dist && sha256sum AZ-Drop-* > SHA256SUMS)
       - name: Publish verified prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,4 +75,4 @@ jobs:
             echo 'The preview tag already exists.'
             exit 0
           fi
-          gh release create v1.0.0-alpha.2 dist/* --prerelease --target "$AZ_COMMIT" --title "AZ Drop web preview" --notes "Verified WebRTC browser preview. Native installers, cross-protocol transfers, and production signaling are pending."
+          gh release create v1.0.0-alpha.2 dist/* --prerelease --target "$AZ_COMMIT" --title "AZ Drop web preview" --notes "Verified WebRTC browser preview and an unsigned iOS archive for developer inspection. The iOS archive requires Apple signing and cannot be installed as delivered. Android and Windows release installers, cross-protocol transfers, and production signaling are pending."

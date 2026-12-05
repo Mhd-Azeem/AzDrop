@@ -28,3 +28,9 @@ Median **33.18 MB/s** and peak **34.84 MB/s**. MB/s uses decimal megabytes. Thes
 - A local Lighthouse audit on the downloaded release returned Performance 91, Accessibility 100, Best Practices 96 and SEO 100. This was a localhost Lighthouse run using headless Chromium, so it does not represent a hosted PageSpeed Insights score.
 - A controlled WebSocket smoke test confirmed that the preview rejects an unrelated Origin and advertises no WebSocket file fallback for an allowed Origin.
 - A targeted source scan found no credential matching the scanned GitHub, AWS or private-key signatures. The one private-key marker in the upstream Rust source is a string assertion in a certificate-generation test.
+
+## Native and optimized web preview
+
+- [Android Actions artifact](https://github.com/Mhd-Azeem/AzDrop/actions/runs/47529785930/artifacts/15936893910) contains the compiled debug APK for internal verification. No installation test or release signing was performed.
+- [iOS Actions artifact](https://github.com/Mhd-Azeem/AzDrop/actions/runs/47530165259/artifacts/15936809908) contains the compiled unsigned iOS app. The archive is non-installable as delivered.
+- The optimized web preview measured 91 Performance, 100 Accessibility, 100 Best Practices and 100 SEO in a localhost Lighthouse run. Deferring ZIP work and removing the unused HEIC worker removed the startup Content Security Policy console error.
