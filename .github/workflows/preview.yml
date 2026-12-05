@@ -34,12 +34,12 @@ jobs:
           name: az-drop-web-preview
           path: dist/
           if-no-files-found: error
-  publish:
+  assemble:
     if: github.ref == 'refs/heads/main'
     needs: verify
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
       actions: read
     steps:
       - uses: actions/download-artifact@v4
@@ -66,6 +66,21 @@ jobs:
           (cd dist && sha256sum -c SHA256SUMS)
           cp "$archive" dist/
           (cd dist && sha256sum AZ-Drop-* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: az-drop-release-ready
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: assemble
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: az-drop-release-ready
+          path: dist
       - name: Publish verified prerelease
         env:
           GH_TOKEN: ${{ github.token }}
