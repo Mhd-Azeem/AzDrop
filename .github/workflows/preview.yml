@@ -1,0 +1,59 @@
+name: Web preview
+on:
+  push:
+    branches: [main, integration/preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: python3 -m pip install Pillow==13.0.0
+      - run: bash tools/materialize.sh
+      - run: npm ci --prefix web
+      - run: npm audit --prefix web --omit=dev --audit-level=high
+      - run: node --test tests/web.test.cjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+          (cd web && PORT=43121 exec node server/index.js) &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:43121/config > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser.cjs
+      - run: bash tools/build-web.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: az-drop-web-preview
+          path: dist/
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: az-drop-web-preview
+          path: dist
+      - name: Publish verified prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AZ_COMMIT: ${{ github.sha }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          if gh release view v1.0.0-alpha.1 >/dev/null 2>&1; then
+            echo 'The preview tag already exists.'
+            exit 0
+          fi
+          gh release create v1.0.0-alpha.1 dist/* --prerelease --target "$AZ_COMMIT" --title "AZ Drop web preview" --notes "Verified WebRTC browser preview. Native installers, cross-protocol transfers, and production signaling are pending."

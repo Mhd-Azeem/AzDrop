@@ -1,0 +1,5 @@
+# Security and privacy
+
+Use this preview with test files and trusted peers. For a security report, use GitHub private vulnerability reporting when enabled. Avoid including personal files, room secrets or credentials.
+
+Web file bytes travel on the WebRTC data channel. The Node server exchanges connection and pairing metadata without storing file contents. The preview blocks WebSocket file fallback. The IP-discovery groups on a shared reverse proxy can include unrelated users, so only expose the signaling server to a controlled network. HTTPS/WSS protects the path to the signaling service. Peer identity is not independently authenticated against a compromised service. The six-digit PairDrop code can be used once and expires after two minutes. Throttling is per socket, with an overall connection cap. The web preview always requires file approval. A SHA-256 mismatch stops delivery. The browser stores pairing information locally. The PWA caches app assets, and transfers still need a reachable signaling service to connect. The app adds no analytics.

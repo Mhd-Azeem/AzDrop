@@ -1,0 +1,65 @@
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const { readFile } = require('node:fs/promises');
+const { chromium } = require('playwright');
+
+async function run() {
+    const browser = await chromium.launch({
+        executablePath: process.env.AZ_CHROMIUM || undefined,
+        args: ['--no-sandbox', '--allow-loopback-in-peer-connection']
+    });
+    try {
+        const sender = await browser.newPage();
+        const receiver = await browser.newPage();
+        const pages = [sender, receiver];
+        for (const page of pages) {
+            page.on('pageerror', error => console.error(error.message));
+            if (process.env.AZ_TEST_DEBUG) page.on('console', message => console.error(message.text()));
+        }
+        await Promise.all(pages.map(page => page.goto('http://127.0.0.1:43121')));
+        await Promise.all(pages.map(page => page.waitForSelector('x-peer input[type=file]', {state: 'attached'})));
+
+        async function transfer(from, to, size, flick) {
+            const name = `sample-${size}.bin`;
+            const buffer = Buffer.alloc(size, 23);
+            const expected = createHash('sha256').update(buffer).digest('hex');
+            await from.locator('x-peer input[type=file]').first().setInputFiles({
+                name, mimeType: 'application/octet-stream', buffer
+            });
+            const dialog = from.locator('#az-send');
+            await dialog.waitFor({state: 'visible'});
+            const start = performance.now();
+            if (flick) {
+                const bounds = await from.locator('#az-flick').boundingBox();
+                const x = bounds.x + bounds.width / 2;
+                const y = bounds.y + bounds.height / 2;
+                await from.mouse.move(x, y);
+                await from.mouse.down();
+                await from.mouse.move(x, y - 80);
+                await from.mouse.up();
+            } else {
+                await dialog.getByRole('button', {name: 'Send', exact: true}).click();
+            }
+            await to.locator('#accept-request').click();
+            const download = to.waitForEvent('download');
+            await to.locator('#download-btn').click();
+            const saved = await download;
+            const seconds = (performance.now() - start) / 1000;
+            assert.equal(saved.suggestedFilename(), name);
+            assert.equal(createHash('sha256').update(await readFile(await saved.path())).digest('hex'), expected);
+            console.log(JSON.stringify({size, verified: true, flick, seconds, mbps: size / 1e6 / seconds}));
+        }
+        await transfer(sender, receiver, 1024, true);
+        for (let index = 0; index < 3; index++) {
+            await transfer(index === 1 ? receiver : sender, index === 1 ? sender : receiver, 16 * 1024 ** 2, false);
+        }
+        await transfer(receiver, sender, 0, false);
+    } finally {
+        await browser.close();
+    }
+}
+
+run().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

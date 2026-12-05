@@ -1,0 +1,1920 @@
+diff --git a/native/app/android/app/build.gradle b/native/app/android/app/build.gradle
+index 19cb196..c92627d 100644
+--- a/native/app/android/app/build.gradle
++++ b/native/app/android/app/build.gradle
+@@ -41,7 +41,7 @@ android {
+     }
+ 
+     defaultConfig {
+-        applicationId "org.localsend.localsend_app"
++        applicationId "com.aztechnova.azdrop"
+         // You can update the following values to match your application needs.
+         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
+         minSdkVersion flutter.minSdkVersion
+diff --git a/native/app/android/app/src/main/AndroidManifest.xml b/native/app/android/app/src/main/AndroidManifest.xml
+index 4a99120..392b292 100644
+--- a/native/app/android/app/src/main/AndroidManifest.xml
++++ b/native/app/android/app/src/main/AndroidManifest.xml
+@@ -27,7 +27,7 @@
+     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+ 
+     <application
+-        android:label="LocalSend"
++        android:label="AZ Drop"
+         android:name="${applicationName}"
+         android:usesCleartextTraffic="true"
+         android:banner="@drawable/banner"
+@@ -78,7 +78,7 @@
+         <service
+             android:name=".QuickTileService"
+             android:icon="@mipmap/ic_launcher_quicktile_foreground"
+-            android:label="LocalSend"
++            android:label="AZ Drop"
+             android:process=":quick_tile_service"
+             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+             android:exported="true"
+diff --git a/native/app/assets/i18n/ar.json b/native/app/assets/i18n/ar.json
+index f87458b..1178d41 100644
+--- a/native/app/assets/i18n/ar.json
++++ b/native/app/assets/i18n/ar.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "اقبل",
+     "accepted": "قُبلت",
+diff --git a/native/app/assets/i18n/az.json b/native/app/assets/i18n/az.json
+index 7ee2778..8f58716 100644
+--- a/native/app/assets/i18n/az.json
++++ b/native/app/assets/i18n/az.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Qəbul et",
+     "accepted": "Qəbul edildi",
+diff --git a/native/app/assets/i18n/be.json b/native/app/assets/i18n/be.json
+index 48f8e29..c26a915 100644
+--- a/native/app/assets/i18n/be.json
++++ b/native/app/assets/i18n/be.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Прыняць",
+     "accepted": "Прынята",
+diff --git a/native/app/assets/i18n/bg.json b/native/app/assets/i18n/bg.json
+index 0717145..c509f42 100644
+--- a/native/app/assets/i18n/bg.json
++++ b/native/app/assets/i18n/bg.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Приеми",
+     "accepted": "Прието",
+diff --git a/native/app/assets/i18n/ca.json b/native/app/assets/i18n/ca.json
+index 750de99..bab5c81 100644
+--- a/native/app/assets/i18n/ca.json
++++ b/native/app/assets/i18n/ca.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Accepta",
+     "accepted": "Acceptat",
+diff --git a/native/app/assets/i18n/cs.json b/native/app/assets/i18n/cs.json
+index 803f8b3..bda94cd 100644
+--- a/native/app/assets/i18n/cs.json
++++ b/native/app/assets/i18n/cs.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Přijmout",
+     "accepted": "Přijato",
+diff --git a/native/app/assets/i18n/da.json b/native/app/assets/i18n/da.json
+index 04b16c7..0c4d3d4 100644
+--- a/native/app/assets/i18n/da.json
++++ b/native/app/assets/i18n/da.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Acceptér",
+     "accepted": "Accepteret",
+diff --git a/native/app/assets/i18n/de.json b/native/app/assets/i18n/de.json
+index 6a9a669..73f56bd 100644
+--- a/native/app/assets/i18n/de.json
++++ b/native/app/assets/i18n/de.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Akzeptieren",
+     "accepted": "Akzeptiert",
+diff --git a/native/app/assets/i18n/el.json b/native/app/assets/i18n/el.json
+index ebd4581..5910676 100644
+--- a/native/app/assets/i18n/el.json
++++ b/native/app/assets/i18n/el.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Αποδοχή",
+     "accepted": "Αποδεκτό",
+diff --git a/native/app/assets/i18n/en-IN.json b/native/app/assets/i18n/en-IN.json
+index 65eeef4..52a90b5 100644
+--- a/native/app/assets/i18n/en-IN.json
++++ b/native/app/assets/i18n/en-IN.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Accept",
+     "accepted": "Accepted",
+diff --git a/native/app/assets/i18n/en.json b/native/app/assets/i18n/en.json
+index 06e521b..1ed8b6e 100644
+--- a/native/app/assets/i18n/en.json
++++ b/native/app/assets/i18n/en.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Accept",
+     "accepted": "Accepted",
+diff --git a/native/app/assets/i18n/es-ES.json b/native/app/assets/i18n/es-ES.json
+index 2987eb6..1fb95e8 100644
+--- a/native/app/assets/i18n/es-ES.json
++++ b/native/app/assets/i18n/es-ES.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Aceptar",
+     "accepted": "Aceptado",
+diff --git a/native/app/assets/i18n/et.json b/native/app/assets/i18n/et.json
+index 1d17a21..0345c8d 100644
+--- a/native/app/assets/i18n/et.json
++++ b/native/app/assets/i18n/et.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Nõustu",
+     "accepted": "Nõustusid",
+diff --git a/native/app/assets/i18n/eu.json b/native/app/assets/i18n/eu.json
+index e407adb..08adcf7 100644
+--- a/native/app/assets/i18n/eu.json
++++ b/native/app/assets/i18n/eu.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Onartu",
+     "accepted": "Onartuta",
+diff --git a/native/app/assets/i18n/fi.json b/native/app/assets/i18n/fi.json
+index 58e4af4..b91edf5 100644
+--- a/native/app/assets/i18n/fi.json
++++ b/native/app/assets/i18n/fi.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Hyväksy",
+     "accepted": "Hyväksytty",
+diff --git a/native/app/assets/i18n/fil-PH.json b/native/app/assets/i18n/fil-PH.json
+index 1131051..0f887f8 100644
+--- a/native/app/assets/i18n/fil-PH.json
++++ b/native/app/assets/i18n/fil-PH.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Tanggapin",
+     "accepted": "Tinanggap",
+diff --git a/native/app/assets/i18n/fr.json b/native/app/assets/i18n/fr.json
+index 7301398..b46200f 100644
+--- a/native/app/assets/i18n/fr.json
++++ b/native/app/assets/i18n/fr.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Accepter",
+     "accepted": "Accepté",
+diff --git a/native/app/assets/i18n/ga.json b/native/app/assets/i18n/ga.json
+index 7589f9c..a92d76f 100644
+--- a/native/app/assets/i18n/ga.json
++++ b/native/app/assets/i18n/ga.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Glac",
+     "accepted": "Glactha",
+diff --git a/native/app/assets/i18n/gl.json b/native/app/assets/i18n/gl.json
+index dc75ad3..b2a6d43 100644
+--- a/native/app/assets/i18n/gl.json
++++ b/native/app/assets/i18n/gl.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Aceptar",
+     "accepted": "Aceptado",
+diff --git a/native/app/assets/i18n/gu.json b/native/app/assets/i18n/gu.json
+index d6a3f47..b85b79b 100644
+--- a/native/app/assets/i18n/gu.json
++++ b/native/app/assets/i18n/gu.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "સ્વીકારો",
+     "accepted": "સ્વીકાર્યો",
+diff --git a/native/app/assets/i18n/he.json b/native/app/assets/i18n/he.json
+index 486927f..cb27416 100644
+--- a/native/app/assets/i18n/he.json
++++ b/native/app/assets/i18n/he.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "אישור",
+     "accepted": "התקבל",
+diff --git a/native/app/assets/i18n/hu.json b/native/app/assets/i18n/hu.json
+index 2c70eef..f6f6cae 100644
+--- a/native/app/assets/i18n/hu.json
++++ b/native/app/assets/i18n/hu.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Elfogad",
+     "accepted": "Elfogadva",
+diff --git a/native/app/assets/i18n/hy.json b/native/app/assets/i18n/hy.json
+index d65530c..0e8e19a 100644
+--- a/native/app/assets/i18n/hy.json
++++ b/native/app/assets/i18n/hy.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Ընդունել",
+     "accepted": "Ընդունված է",
+diff --git a/native/app/assets/i18n/id.json b/native/app/assets/i18n/id.json
+index 2512da7..5deaf0b 100644
+--- a/native/app/assets/i18n/id.json
++++ b/native/app/assets/i18n/id.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Terima",
+     "accepted": "Diterima",
+diff --git a/native/app/assets/i18n/it.json b/native/app/assets/i18n/it.json
+index deddfff..50b222b 100644
+--- a/native/app/assets/i18n/it.json
++++ b/native/app/assets/i18n/it.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Accetta",
+     "accepted": "Accettato",
+diff --git a/native/app/assets/i18n/ja.json b/native/app/assets/i18n/ja.json
+index 1428af3..06025cd 100644
+--- a/native/app/assets/i18n/ja.json
++++ b/native/app/assets/i18n/ja.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "承諾",
+     "accepted": "承諾済み",
+diff --git a/native/app/assets/i18n/km.json b/native/app/assets/i18n/km.json
+index ec53f0c..6a8bf7e 100644
+--- a/native/app/assets/i18n/km.json
++++ b/native/app/assets/i18n/km.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "ទទួល",
+     "accepted": "បានទទួល",
+diff --git a/native/app/assets/i18n/ko.json b/native/app/assets/i18n/ko.json
+index 0364837..9c13bcb 100644
+--- a/native/app/assets/i18n/ko.json
++++ b/native/app/assets/i18n/ko.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "수락",
+     "accepted": "수락됨",
+diff --git a/native/app/assets/i18n/ky.json b/native/app/assets/i18n/ky.json
+index c9ef402..2efa005 100644
+--- a/native/app/assets/i18n/ky.json
++++ b/native/app/assets/i18n/ky.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Кабыл алуу",
+     "accepted": "Кабыл алынды",
+diff --git a/native/app/assets/i18n/lo.json b/native/app/assets/i18n/lo.json
+index ff2c1b5..59cde06 100644
+--- a/native/app/assets/i18n/lo.json
++++ b/native/app/assets/i18n/lo.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "ຍອມຮັບ",
+     "accepted": "ຍອມຮັບແລ້ວ",
+diff --git a/native/app/assets/i18n/mn.json b/native/app/assets/i18n/mn.json
+index aa7539c..e9f5b93 100644
+--- a/native/app/assets/i18n/mn.json
++++ b/native/app/assets/i18n/mn.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Зөвшөөрөх",
+     "accepted": "Зөвшөөрсөн",
+diff --git a/native/app/assets/i18n/ms.json b/native/app/assets/i18n/ms.json
+index 4a8efbd..22178a8 100644
+--- a/native/app/assets/i18n/ms.json
++++ b/native/app/assets/i18n/ms.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Terima",
+     "accepted": "Diterima",
+diff --git a/native/app/assets/i18n/ne.json b/native/app/assets/i18n/ne.json
+index 17d44e5..c008ff7 100644
+--- a/native/app/assets/i18n/ne.json
++++ b/native/app/assets/i18n/ne.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "स्वीकार गर्नुहोस्",
+     "accepted": "स्वीकृत",
+diff --git a/native/app/assets/i18n/nl.json b/native/app/assets/i18n/nl.json
+index c0f0e13..9b4b606 100644
+--- a/native/app/assets/i18n/nl.json
++++ b/native/app/assets/i18n/nl.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Accepteren",
+     "accepted": "Geaccepteerd",
+diff --git a/native/app/assets/i18n/pl.json b/native/app/assets/i18n/pl.json
+index 73e6af9..8212f89 100644
+--- a/native/app/assets/i18n/pl.json
++++ b/native/app/assets/i18n/pl.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Akceptuj",
+     "accepted": "Zaakceptowane",
+diff --git a/native/app/assets/i18n/pt-BR.json b/native/app/assets/i18n/pt-BR.json
+index 7bb4987..d4dda2b 100644
+--- a/native/app/assets/i18n/pt-BR.json
++++ b/native/app/assets/i18n/pt-BR.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Aceitar",
+     "accepted": "Aceito",
+diff --git a/native/app/assets/i18n/pt-PT.json b/native/app/assets/i18n/pt-PT.json
+index 1b2f17d..323a76d 100644
+--- a/native/app/assets/i18n/pt-PT.json
++++ b/native/app/assets/i18n/pt-PT.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Aceitar",
+     "accepted": "Aceito",
+diff --git a/native/app/assets/i18n/ro.json b/native/app/assets/i18n/ro.json
+index 505de92..69ac8d7 100644
+--- a/native/app/assets/i18n/ro.json
++++ b/native/app/assets/i18n/ro.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Acceptă",
+     "accepted": "Acceptat",
+diff --git a/native/app/assets/i18n/ru.json b/native/app/assets/i18n/ru.json
+index e426e6c..5c30066 100644
+--- a/native/app/assets/i18n/ru.json
++++ b/native/app/assets/i18n/ru.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Принять",
+     "accepted": "Принято",
+diff --git a/native/app/assets/i18n/si.json b/native/app/assets/i18n/si.json
+index 01b1a61..35e99eb 100644
+--- a/native/app/assets/i18n/si.json
++++ b/native/app/assets/i18n/si.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "පිළිගන්න",
+     "accepted": "පිළිගත්",
+diff --git a/native/app/assets/i18n/sk.json b/native/app/assets/i18n/sk.json
+index b7f3b69..6b6b818 100644
+--- a/native/app/assets/i18n/sk.json
++++ b/native/app/assets/i18n/sk.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Prijať",
+     "accepted": "Prijaté",
+diff --git a/native/app/assets/i18n/sl.json b/native/app/assets/i18n/sl.json
+index fb79894..b762ffa 100644
+--- a/native/app/assets/i18n/sl.json
++++ b/native/app/assets/i18n/sl.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Sprejmi",
+     "accepted": "Sprejeto",
+diff --git a/native/app/assets/i18n/sr-Cyrl.json b/native/app/assets/i18n/sr-Cyrl.json
+index dda8d11..727ce0b 100644
+--- a/native/app/assets/i18n/sr-Cyrl.json
++++ b/native/app/assets/i18n/sr-Cyrl.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Прихвати",
+     "accepted": "Прихваћено",
+diff --git a/native/app/assets/i18n/sr.json b/native/app/assets/i18n/sr.json
+index e4d9ffa..8d8140a 100644
+--- a/native/app/assets/i18n/sr.json
++++ b/native/app/assets/i18n/sr.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Prihvati",
+     "accepted": "Prihvaćeno",
+diff --git a/native/app/assets/i18n/sv.json b/native/app/assets/i18n/sv.json
+index c9f12c9..8a1a562 100644
+--- a/native/app/assets/i18n/sv.json
++++ b/native/app/assets/i18n/sv.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Acceptera",
+     "accepted": "Accepterad",
+diff --git a/native/app/assets/i18n/th.json b/native/app/assets/i18n/th.json
+index c5d8002..e09b3a4 100644
+--- a/native/app/assets/i18n/th.json
++++ b/native/app/assets/i18n/th.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "ยอมรับ",
+     "accepted": "ยอมรับแล้ว",
+diff --git a/native/app/assets/i18n/tr.json b/native/app/assets/i18n/tr.json
+index bc133a4..ac9ee54 100644
+--- a/native/app/assets/i18n/tr.json
++++ b/native/app/assets/i18n/tr.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Kabul Et",
+     "accepted": "Kabul Edildi",
+diff --git a/native/app/assets/i18n/uk.json b/native/app/assets/i18n/uk.json
+index fcf5f2f..8be5ab1 100644
+--- a/native/app/assets/i18n/uk.json
++++ b/native/app/assets/i18n/uk.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Прийняти",
+     "accepted": "Прийнято",
+diff --git a/native/app/assets/i18n/ur.json b/native/app/assets/i18n/ur.json
+index c663f0b..48bce9b 100644
+--- a/native/app/assets/i18n/ur.json
++++ b/native/app/assets/i18n/ur.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "قبول کریں",
+     "accepted": "قبول کر لیا",
+diff --git a/native/app/assets/i18n/uz.json b/native/app/assets/i18n/uz.json
+index 9f68dda..cbb6fd5 100644
+--- a/native/app/assets/i18n/uz.json
++++ b/native/app/assets/i18n/uz.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Qabul qilish",
+     "accepted": "Qabul qilindi",
+diff --git a/native/app/assets/i18n/vi.json b/native/app/assets/i18n/vi.json
+index ddb33a7..7b09b21 100644
+--- a/native/app/assets/i18n/vi.json
++++ b/native/app/assets/i18n/vi.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "Đồng ý",
+     "accepted": "Đã đồng ý",
+diff --git a/native/app/assets/i18n/zh-CN.json b/native/app/assets/i18n/zh-CN.json
+index fd2c167..6abbf20 100644
+--- a/native/app/assets/i18n/zh-CN.json
++++ b/native/app/assets/i18n/zh-CN.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "接受",
+     "accepted": "已接受",
+diff --git a/native/app/assets/i18n/zh-HK.json b/native/app/assets/i18n/zh-HK.json
+index 71bdd5e..bc59862 100644
+--- a/native/app/assets/i18n/zh-HK.json
++++ b/native/app/assets/i18n/zh-HK.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "接受",
+     "accepted": "已接受",
+diff --git a/native/app/assets/i18n/zh-TW.json b/native/app/assets/i18n/zh-TW.json
+index b793b84..6c2abf5 100644
+--- a/native/app/assets/i18n/zh-TW.json
++++ b/native/app/assets/i18n/zh-TW.json
+@@ -1,5 +1,5 @@
+ {
+-  "appName": "LocalSend",
++  "appName": "AZ Drop",
+   "general": {
+     "accept": "接受",
+     "accepted": "已接受",
+diff --git a/native/app/ios/Runner.xcodeproj/project.pbxproj b/native/app/ios/Runner.xcodeproj/project.pbxproj
+index 3dfe16a..9fa2ba7 100644
+--- a/native/app/ios/Runner.xcodeproj/project.pbxproj
++++ b/native/app/ios/Runner.xcodeproj/project.pbxproj
+@@ -531,7 +531,7 @@
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.localsendApp;
++				PRODUCT_BUNDLE_IDENTIFIER = com.aztechnova.azdrop;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+ 				SWIFT_VERSION = 5.0;
+@@ -567,7 +567,7 @@
+ 				MARKETING_VERSION = 1.0;
+ 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+ 				MTL_FAST_MATH = YES;
+-				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.localsendApp.ShareExtension;
++				PRODUCT_BUNDLE_IDENTIFIER = com.aztechnova.azdrop.ShareExtension;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SKIP_INSTALL = YES;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+@@ -605,7 +605,7 @@
+ 				);
+ 				MARKETING_VERSION = 1.0;
+ 				MTL_FAST_MATH = YES;
+-				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.localsendApp.ShareExtension;
++				PRODUCT_BUNDLE_IDENTIFIER = com.aztechnova.azdrop.ShareExtension;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SKIP_INSTALL = YES;
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+@@ -641,7 +641,7 @@
+ 				);
+ 				MARKETING_VERSION = 1.0;
+ 				MTL_FAST_MATH = YES;
+-				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.localsendApp.ShareExtension;
++				PRODUCT_BUNDLE_IDENTIFIER = com.aztechnova.azdrop.ShareExtension;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SKIP_INSTALL = YES;
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+@@ -773,7 +773,7 @@
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.localsendApp;
++				PRODUCT_BUNDLE_IDENTIFIER = com.aztechnova.azdrop;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+ 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+@@ -798,7 +798,7 @@
+ 					"$(inherited)",
+ 					"@executable_path/Frameworks",
+ 				);
+-				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.localsendApp;
++				PRODUCT_BUNDLE_IDENTIFIER = com.aztechnova.azdrop;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+ 				SWIFT_VERSION = 5.0;
+diff --git a/native/app/ios/Runner/Info.plist b/native/app/ios/Runner/Info.plist
+index 9ecb54d..858f655 100644
+--- a/native/app/ios/Runner/Info.plist
++++ b/native/app/ios/Runner/Info.plist
+@@ -5,7 +5,7 @@
+ 	<key>CFBundleDevelopmentRegion</key>
+ 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+ 	<key>CFBundleDisplayName</key>
+-	<string>LocalSend</string>
++	<string>AZ Drop</string>
+ 	<key>CFBundleExecutable</key>
+ 	<string>$(EXECUTABLE_NAME)</string>
+ 	<key>CFBundleIdentifier</key>
+diff --git a/native/app/ios/Runner/Runner.entitlements b/native/app/ios/Runner/Runner.entitlements
+index 03f3fb4..fa82fa9 100644
+--- a/native/app/ios/Runner/Runner.entitlements
++++ b/native/app/ios/Runner/Runner.entitlements
+@@ -8,7 +8,7 @@
+ 	<true/>
+ 	<key>com.apple.security.application-groups</key>
+ 	<array>
+-		<string>group.org.localsend.localsendApp</string>
++		<string>group.com.aztechnova.azdrop</string>
+ 	</array>
+ </dict>
+ </plist>
+diff --git a/native/app/ios/ShareExtension/ShareExtension.entitlements b/native/app/ios/ShareExtension/ShareExtension.entitlements
+index d0f632a..9c1072b 100644
+--- a/native/app/ios/ShareExtension/ShareExtension.entitlements
++++ b/native/app/ios/ShareExtension/ShareExtension.entitlements
+@@ -4,7 +4,7 @@
+ <dict>
+ 	<key>com.apple.security.application-groups</key>
+ 	<array>
+-		<string>group.org.localsend.localsendApp</string>
++		<string>group.com.aztechnova.azdrop</string>
+ 	</array>
+ </dict>
+ </plist>
+diff --git a/native/app/lib/config/theme.dart b/native/app/lib/config/theme.dart
+index 2961aac..183e9de 100644
+--- a/native/app/lib/config/theme.dart
++++ b/native/app/lib/config/theme.dart
+@@ -142,8 +142,14 @@ extension InputDecorationThemeExt on InputDecorationThemeData {
+ 
+ ColorScheme _determineColorScheme(ColorMode mode, Color customColor, Brightness brightness, DynamicColors? dynamicColors) {
+   final defaultColorScheme = ColorScheme.fromSeed(
+-    seedColor: Colors.teal,
++    seedColor: const Color(0xFFB7F34C),
+     brightness: brightness,
++  ).copyWith(
++    primary: brightness == Brightness.dark ? const Color(0xFFB7F34C) : const Color(0xFF486500),
++    onPrimary: brightness == Brightness.dark ? const Color(0xFF151A1B) : Colors.white,
++    surface: brightness == Brightness.dark ? const Color(0xFF151A1B) : const Color(0xFFF5F7F5),
++    surfaceContainer: brightness == Brightness.dark ? const Color(0xFF28302E) : const Color(0xFFE5EAE5),
++    onSurface: brightness == Brightness.dark ? const Color(0xFFF5F7F5) : const Color(0xFF151A1B),
+   );
+ 
+   final colorScheme = switch (mode) {
+diff --git a/native/app/lib/provider/persistence_provider.dart b/native/app/lib/provider/persistence_provider.dart
+index d9fa086..ab2d449 100644
+--- a/native/app/lib/provider/persistence_provider.dart
++++ b/native/app/lib/provider/persistence_provider.dart
+@@ -212,7 +212,7 @@ class PersistenceService {
+   static Future<void> _initColorSetting(SharedPreferences prefs, bool supportsDynamicColors) async {
+     await prefs.setString(
+       _colorKey,
+-      checkPlatform([TargetPlatform.android]) && supportsDynamicColors ? ColorMode.system.name : ColorMode.localsend.name,
++      ColorMode.localsend.name,
+     );
+   }
+ 
+@@ -290,7 +290,7 @@ class PersistenceService {
+   ThemeMode getTheme() {
+     final value = _prefs.getString(_themeKey);
+     if (value == null) {
+-      return ThemeMode.system;
++      return ThemeMode.dark;
+     }
+     return ThemeMode.values.firstWhereOrNull((theme) => theme.name == value) ?? ThemeMode.system;
+   }
+diff --git a/native/app/lib/util/native/cache_helper.dart b/native/app/lib/util/native/cache_helper.dart
+index 04fc83f..f3e9fd3 100644
+--- a/native/app/lib/util/native/cache_helper.dart
++++ b/native/app/lib/util/native/cache_helper.dart
+@@ -36,7 +36,7 @@ Future<void> _clear(RootIsolateToken token) async {
+     checkPlatform([TargetPlatform.iOS])
+         ? PathProviderFoundation()
+               .getContainerPath(
+-                appGroupIdentifier: 'group.org.localsend.localsendApp',
++                appGroupIdentifier: 'group.com.aztechnova.azdrop',
+               )
+               .then((directoryPath) async {
+                 if (directoryPath == null) {
+diff --git a/native/app/windows/runner/Runner.rc b/native/app/windows/runner/Runner.rc
+index 9b7b663..1811034 100644
+--- a/native/app/windows/runner/Runner.rc
++++ b/native/app/windows/runner/Runner.rc
+@@ -90,12 +90,12 @@ BEGIN
+         BLOCK "040904e4"
+         BEGIN
+             VALUE "CompanyName", "Tien Do Nam" "\0"
+-            VALUE "FileDescription", "LocalSend" "\0"
++            VALUE "FileDescription", "AZ Drop" "\0"
+             VALUE "FileVersion", VERSION_AS_STRING "\0"
+             VALUE "InternalName", "localsend_app" "\0"
+             VALUE "LegalCopyright", "Copyright (C) 2022-2026 Tien Do Nam" "\0"
+             VALUE "OriginalFilename", "localsend_app.exe" "\0"
+-            VALUE "ProductName", "LocalSend" "\0"
++            VALUE "ProductName", "AZ Drop" "\0"
+             VALUE "ProductVersion", VERSION_AS_STRING "\0"
+         END
+     END
+diff --git a/web/public/index.html b/web/public/index.html
+index 54c0df8..c9ee879 100644
+--- a/web/public/index.html
++++ b/web/public/index.html
+@@ -5,21 +5,20 @@
+     <meta charset="utf-8">
+     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+     <!-- Web App Config -->
+-    <title>PairDrop | Transfer Files Cross-Platform. No Setup, No Signup.</title>
++    <title>AZ Drop · Flick. Share. Connect.</title>
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <meta name="theme-color" content="#3367d6">
++    <meta name="theme-color" content="#151A1B">
+     <meta name="color-scheme" content="dark light">
+     <meta name="apple-mobile-web-app-capable" content="yes">
+     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+-    <meta name="apple-mobile-web-app-title" content="PairDrop">
+-    <meta name="application-name" content="PairDrop">
++    <meta name="apple-mobile-web-app-title" content="AZ Drop">
++    <meta name="application-name" content="AZ Drop">
+     <!-- Descriptions -->
+     <meta name="description" content="Instantly share images, videos, PDFs, and links with people nearby. Peer2Peer and Open Source. No Setup, No Signup.">
+     <meta name="keywords" content="File, Transfer, Share, Peer2Peer">
+     <meta name="author" content="schlagmichdoch">
+-    <meta property="og:title" content="PairDrop">
++    <meta property="og:title" content="AZ Drop">
+     <meta property="og:type" content="article">
+-    <meta property="og:url" content="https://pairdrop.net/">
+     <meta property="og:author" content="https://github.com/schlagmichdoch">
+     <meta name="twitter:author" content="@schlagmichdoch">
+     <meta name="twitter:card" content="summary_large_image">
+@@ -32,8 +31,8 @@
+     <link rel="apple-touch-icon-precomposed" href="images/apple-touch-icon.png">
+     <meta name="msapplication-TileImage" content="images/mstile-150x150.png">
+     <link rel="fluid-icon" type="image/png" href="images/android-chrome-192x192.png">
+-    <meta name="twitter:image" content="images/logo_transparent_512x512.png">
+-    <meta property="og:image" content="images/logo_transparent_512x512.png">
++    <meta name="twitter:image" content="images/android-chrome-512x512.png">
++    <meta property="og:image" content="images/android-chrome-512x512.png">
+     <!-- Resources -->
+     <link rel="preload" href="lang/en.json" as="fetch">
+     <link rel="preload" href="fonts/OpenSans/static/OpenSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
+@@ -41,7 +40,14 @@
+     <link rel="manifest" href="manifest.json">
+ </head>
+ 
+-<body translate="no">
++<body class="dark-theme" translate="no">
++    <div class="az-brand"><img src="images/favicon-96x96.png" alt=""><div><strong>AZ Drop</strong><small>Web preview · WebRTC</small></div></div>
++    <dialog class="az-send" id="az-send" aria-labelledby="az-send-title">
++        <h2 id="az-send-title">Send files</h2>
++        <p id="az-send-summary"></p>
++        <div class="az-flick" id="az-flick">Swipe up to send</div>
++        <form method="dialog"><button value="cancel">Cancel</button><button value="send">Send</button></form>
++    </dialog>
+     <header class="row-reverse wrap opacity-0">
+         <a href="#about" class="icon-button" data-i18n-key="header.about" data-i18n-attrs="title aria-label">
+             <svg class="icon">
+@@ -733,7 +739,9 @@
+                 <use xlink:href="#wifi-tethering"></use>
+             </svg>
+             <div class="title-wrapper" dir="ltr">
+-                <h1>PairDrop</h1>
++                <h1>AZ Drop</h1>
++                <p>Flick. Share. Connect. · AZ TechNova</p>
++                <p>Web preview based on PairDrop (GPL-3.0).</p>
+                 <div class="font-subheading">v1.11.3</div>
+             </div>
+             <div class="font-subheading" data-i18n-key="about.claim" data-i18n-attrs="text"></div>
+@@ -894,6 +902,8 @@
+     <script src="scripts/localization.js" defer></script>
+     <script src="scripts/persistent-storage.js" defer></script>
+     <script src="scripts/ui-main.js" defer></script>
++    <script src="scripts/az-transfer.js" defer></script>
++    <script src="scripts/az-send.js" defer></script>
+     <script src="scripts/main.js" defer></script>
+     <!-- Sounds -->
+     <audio id="blop" autobuffer="true">
+@@ -904,7 +914,7 @@
+     <noscript>
+         <x-noscript class="full center column">
+             <h1>Enable JavaScript</h1>
+-            <h3>PairDrop works only with JavaScript</h3>
++            <h3>AZ Drop requires JavaScript</h3>
+         </x-noscript>
+     </noscript>
+ </body>
+diff --git a/web/public/lang/en.json b/web/public/lang/en.json
+index 54a05c6..598085e 100644
+--- a/web/public/lang/en.json
++++ b/web/public/lang/en.json
+@@ -1,13 +1,13 @@
+ {
+     "header": {
+-        "about_title": "About PairDrop",
++        "about_title": "About AZ Drop",
+         "language-selector_title": "Set Language",
+-        "about_aria-label": "Open About PairDrop",
++        "about_aria-label": "Open About AZ Drop",
+         "theme-auto_title": "Adapt theme to system automatically",
+         "theme-light_title": "Always use light theme",
+         "theme-dark_title": "Always use dark theme",
+         "notification_title": "Enable notifications",
+-        "install_title": "Install PairDrop",
++        "install_title": "Install AZ Drop",
+         "pair-device_title": "Pair your devices permanently",
+         "edit-paired-devices_title": "Edit paired devices",
+         "join-public-room_title": "Join public room temporarily",
+@@ -17,7 +17,7 @@
+     },
+     "instructions": {
+         "no-peers_data-drop-bg": "Release to select recipient",
+-        "no-peers-title": "Open PairDrop on other devices to send files",
++        "no-peers-title": "Open AZ Drop on other devices to send files",
+         "no-peers-subtitle": "Pair devices or enter a public room to be discoverable on other networks",
+         "x-instructions_desktop": "Click to send files or right click to send a message",
+         "x-instructions_mobile": "Tap to send files or long tap to send a message",
+@@ -25,13 +25,13 @@
+         "x-instructions_data-drop-bg": "Release to select recipient",
+         "x-instructions-share-mode_desktop": "Click to send {{descriptor}}",
+         "x-instructions-share-mode_mobile": "Tap to send {{descriptor}}",
+-        "activate-share-mode-base": "Open PairDrop on other devices to send",
++        "activate-share-mode-base": "Open AZ Drop on other devices to send",
+         "activate-share-mode-and-other-file": "and 1 other file",
+         "activate-share-mode-and-other-files-plural": "and {{count}} other files",
+         "activate-share-mode-shared-text": "shared text",
+         "activate-share-mode-shared-file": "shared file",
+         "activate-share-mode-shared-files-plural": "{{count}} shared files",
+-        "webrtc-requirement": "To use this PairDrop instance, WebRTC must be enabled!"
++        "webrtc-requirement": "To use this AZ Drop instance, WebRTC must be enabled!"
+     },
+     "footer": {
+         "known-as": "You are known as:",
+@@ -110,12 +110,12 @@
+         "close-toast_title": "Close notification"
+     },
+     "about": {
+-        "close-about_aria-label": "Close About PairDrop",
++        "close-about_aria-label": "Close About AZ Drop",
+         "claim": "The easiest way to transfer files across devices",
+-        "github_title": "PairDrop on GitHub",
++        "github_title": "PairDrop upstream on GitHub",
+         "buy-me-a-coffee_title": "Buy me a coffee!",
+-        "tweet_title": "Tweet about PairDrop",
+-        "mastodon_title": "Write about PairDrop on Mastodon",
++        "tweet_title": "Tweet about AZ Drop",
++        "mastodon_title": "Write about AZ Drop on Mastodon",
+         "bluesky_title": "Follow us on BlueSky",
+         "custom_title": "Follow us",
+         "privacypolicy_title": "Open our privacy policy",
+@@ -160,7 +160,7 @@
+         "file-transfer-completed": "File transfer completed",
+         "ios-memory-limit": "Sending files to iOS is only possible up to 200 MB at once",
+         "message-transfer-completed": "Message transfer completed",
+-        "unfinished-transfers-warning": "There are unfinished transfers. Are you sure you want to close PairDrop?",
++        "unfinished-transfers-warning": "There are unfinished transfers. Are you sure you want to close AZ Drop?",
+         "rate-limit-join-key": "Rate limit reached. Wait 10 seconds and try again.",
+         "selected-peer-left": "Selected peer left"
+     },
+diff --git a/web/public/manifest.json b/web/public/manifest.json
+index 3cced84..8847685 100644
+--- a/web/public/manifest.json
++++ b/web/public/manifest.json
+@@ -1,6 +1,6 @@
+ {
+-    "name": "PairDrop",
+-    "short_name": "PairDrop",
++    "name": "AZ Drop",
++    "short_name": "AZ Drop",
+     "icons": [
+         {
+             "src": "images/android-chrome-192x192.png",
+@@ -25,67 +25,30 @@
+             "purpose": "maskable"
+         }
+     ],
+-    "background_color": "#efefef",
++    "background_color": "#151A1B",
+     "start_url": "./",
+     "display": "standalone",
+-    "theme_color": "#3367d6",
+-    "screenshots" : [
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_1.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_2.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_3.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_4.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_5.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_6.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_7.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        },
+-        {
+-            "src": "images/pairdrop_screenshot_mobile_8.png",
+-            "sizes": "1170x2532",
+-            "type": "image/png"
+-        }
+-    ],
++    "theme_color": "#151A1B",
+     "share_target": {
+         "action": "/",
+-        "method":"POST",
++        "method": "POST",
+         "enctype": "multipart/form-data",
+         "params": {
+             "title": "title",
+             "text": "text",
+             "url": "url",
+-            "files": [{
+-                "name": "allfiles",
+-                "accept": ["*/*"]
+-            }]
++            "files": [
++                {
++                    "name": "allfiles",
++                    "accept": [
++                        "*/*"
++                    ]
++                }
++            ]
+         }
+     },
+     "launch_handler": {
+         "client_mode": "focus-existing"
+-    }
++    },
++    "id": "./"
+ }
+diff --git a/web/public/scripts/az-send.js b/web/public/scripts/az-send.js
+new file mode 100644
+index 0000000..95e74ff
+--- /dev/null
++++ b/web/public/scripts/az-send.js
+@@ -0,0 +1,45 @@
++/* Stage files for a specific connected peer before the user sends them. */
++const AzSend = (() => {
++    const dialog = document.getElementById('az-send');
++    const flick = document.getElementById('az-flick');
++    let pending;
++    let start;
++
++    dialog.addEventListener('close', () => {
++        const selection = pending;
++        pending = undefined;
++        start = undefined;
++        if (dialog.returnValue === 'send' && selection) {
++            Events.fire('files-selected', selection);
++        }
++    });
++
++    flick.addEventListener('pointerdown', event => {
++        if (!event.isPrimary || event.button !== 0) return;
++        flick.setPointerCapture(event.pointerId);
++        start = { x: event.clientX, y: event.clientY, time: event.timeStamp, id: event.pointerId };
++    });
++    flick.addEventListener('pointerup', event => {
++        if (start?.id !== event.pointerId) return;
++        const end = { x: event.clientX, y: event.clientY, time: event.timeStamp };
++        if (AzTransfer.isFlick(start, end) && dialog.open) dialog.close('send');
++        start = undefined;
++    });
++    flick.addEventListener('lostpointercapture', () => { start = undefined; });
++
++    function stage(files, peer) {
++        if (pending || dialog.open) return;
++        const batch = Array.from(files);
++        const size = batch.reduce((sum, file) => sum + file.size, 0);
++        if (!AzTransfer.validBatch(batch, size, false)) {
++            Events.fire('notify-user', 'Choose up to 100 files with safe names, within 64 MiB total.');
++            return;
++        }
++        pending = { files: batch, to: peer.id };
++        document.getElementById('az-send-summary').textContent =
++            `${batch.length} ${batch.length === 1 ? 'file' : 'files'} to ${peer.name.displayName}`;
++        dialog.returnValue = 'cancel';
++        dialog.showModal();
++    }
++    return { stage };
++})();
+diff --git a/web/public/scripts/az-transfer.js b/web/public/scripts/az-transfer.js
+new file mode 100644
+index 0000000..e745341
+--- /dev/null
++++ b/web/public/scripts/az-transfer.js
+@@ -0,0 +1,36 @@
++/* AZ Drop preview protocol additions to the PairDrop browser transport. */
++const AzTransfer = (() => {
++    const maxBatchBytes = 64 * 1024 * 1024;
++    const maxFiles = 100;
++
++    function safeName(name) {
++        return typeof name === 'string' && name.length > 0 && name.length <= 240
++            && !/[<>:"/\\|?*\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(name)
++            && !/^[ .]|[ .]$/.test(name)
++            && !/^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i.test(name);
++    }
++
++    function validBatch(entries, total, verifyHashes = true) {
++        if (!Array.isArray(entries) || entries.length < 1 || entries.length > maxFiles
++            || !Number.isSafeInteger(total) || total < 0 || total > maxBatchBytes) return false;
++        return entries.every(entry => entry && safeName(entry.name)
++            && Number.isSafeInteger(entry.size) && entry.size >= 0 && entry.size <= maxBatchBytes
++            && typeof (entry.mime ?? entry.type) === 'string' && (entry.mime ?? entry.type).length <= 127
++            && (!verifyHashes || (typeof entry.sha256 === 'string' && /^[a-f0-9]{64}$/.test(entry.sha256))))
++            && entries.reduce((sum, entry) => sum + entry.size, 0) === total;
++    }
++
++    async function hash(file) {
++        return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer())),
++            byte => byte.toString(16).padStart(2, '0')).join('');
++    }
++
++    function isFlick(start, end) {
++        const distance = start.y - end.y;
++        const duration = end.time - start.time;
++        return distance >= 55 && duration > 0 && distance / duration >= 0.4
++            && Math.abs(start.x - end.x) < distance * 0.7;
++    }
++
++    return { maxBatchBytes, safeName, validBatch, hash, isFlick, version: 1 };
++})();
+diff --git a/web/public/scripts/network.js b/web/public/scripts/network.js
+index 4382597..b252278 100644
+--- a/web/public/scripts/network.js
++++ b/web/public/scripts/network.js
+@@ -133,7 +133,6 @@ class ServerConnection {
+ 
+     _onMessage(msg) {
+         msg = JSON.parse(msg);
+-        if (msg.type !== 'ping') console.log('WS receive:', msg);
+         switch (msg.type) {
+             case 'ws-config':
+                 this._setWsConfig(msg.wsConfig);
+@@ -434,42 +433,35 @@ class Peer {
+     }
+ 
+     async requestFileTransfer(files) {
+-        let header = [];
+-        let totalSize = 0;
+-        let imagesOnly = true
+-        for (let i=0; i<files.length; i++) {
+-            Events.fire('set-progress', {peerId: this._peerId, progress: 0.8*i/files.length, status: 'prepare'})
+-            header.push({
+-                name: files[i].name,
+-                mime: files[i].type,
+-                size: files[i].size
+-            });
+-            totalSize += files[i].size;
+-            if (files[i].type.split('/')[0] !== 'image') imagesOnly = false;
++        if (this._busy || this._filesRequested) return;
++        const totalSize = files.reduce((total, file) => total + file.size, 0);
++        if (!AzTransfer.validBatch(files, totalSize, false)) {
++            Events.fire('notify-user', 'Choose up to 100 files with safe names, within 64 MiB total.');
++            return;
+         }
+-
+-        Events.fire('set-progress', {peerId: this._peerId, progress: 0.8, status: 'prepare'})
+-
+-        let dataUrl = '';
+-        if (files[0].type.split('/')[0] === 'image') {
+-            try {
+-                dataUrl = await getThumbnailAsDataUrl(files[0], 400, null, 0.9);
+-            } catch (e) {
+-                console.error(e);
++        this._filesRequested = files;
++        try {
++            const header = [];
++            for (const file of files) {
++                header.push({ name: file.name, mime: file.type, size: file.size, sha256: await AzTransfer.hash(file) });
+             }
++            this._outgoingId = crypto.randomUUID();
++            this.sendJSON({
++                type: 'request',
++                version: AzTransfer.version,
++                id: this._outgoingId,
++                header,
++                totalSize,
++                imagesOnly: false,
++                thumbnailDataUrl: ''
++            });
++            Events.fire('set-progress', {peerId: this._peerId, progress: 0, status: 'wait'});
++        } catch (error) {
++            this._filesRequested = null;
++            this._outgoingId = null;
++            Events.fire('notify-user', 'Unable to prepare the files. Use a secure HTTPS connection.');
++            console.error(error);
+         }
+-
+-        Events.fire('set-progress', {peerId: this._peerId, progress: 1, status: 'prepare'})
+-
+-        this._filesRequested = files;
+-
+-        this.sendJSON({type: 'request',
+-            header: header,
+-            totalSize: totalSize,
+-            imagesOnly: imagesOnly,
+-            thumbnailDataUrl: dataUrl
+-        });
+-        Events.fire('set-progress', {peerId: this._peerId, progress: 0, status: 'wait'})
+     }
+ 
+     async sendFiles() {
+@@ -490,26 +482,38 @@ class Peer {
+     async _sendFile(file) {
+         this.sendJSON({
+             type: 'header',
++            id: this._outgoingId,
+             size: file.size,
+             name: file.name,
+             mime: file.type
+         });
++        this._partitionAck = null;
+         this._chunker = new FileChunker(file,
+             chunk => this._send(chunk),
+             offset => this._onPartitionEnd(offset));
+-        this._chunker.nextPartition();
++        if (file.size > 0) this._chunker.nextPartition();
+     }
+ 
+     _onPartitionEnd(offset) {
+-        this.sendJSON({ type: 'partition', offset: offset });
++        this._partitionAck = offset;
++        this.sendJSON({type: 'partition', id: this._outgoingId, offset});
+     }
+ 
+-    _onReceivedPartitionEnd(offset) {
+-        this.sendJSON({ type: 'partition-received', offset: offset });
++    _onReceivedPartitionEnd(message) {
++        const request = this._requestAccepted;
++        const expected = request?.header[0];
++        if (!this._digester || !expected || message.id !== request.id) return;
++        if (message.offset !== expected.size - this._digester.remaining) {
++            this._abortTransfer();
++            return;
++        }
++        this.sendJSON({type: 'partition-received', id: request.id, offset: message.offset});
+     }
+ 
+-    _sendNextPartition() {
+-        if (!this._chunker || this._chunker.isFileEnd()) return;
++    _sendNextPartition(message) {
++        if (!this._chunker || this._chunker.isFileEnd() || this._partitionAck == null
++            || message.id !== this._outgoingId || message.offset !== this._partitionAck) return;
++        this._partitionAck = null;
+         this._chunker.nextPartition();
+     }
+ 
+@@ -522,8 +526,27 @@ class Peer {
+             this._onChunkReceived(message);
+             return;
+         }
+-        const messageJSON = JSON.parse(message);
++        if (message.length > 256 * 1024) return;
++        let messageJSON;
++        try {
++            messageJSON = JSON.parse(message);
++        } catch {
++            return;
++        }
++        if (!messageJSON || typeof messageJSON !== 'object') return;
+         switch (messageJSON.type) {
++            case 'az-cancel':
++                if (this._outgoingId && messageJSON.id === this._outgoingId) {
++                    this._filesRequested = null;
++                    this._filesQueue.length = 0;
++                    this._chunker?.stop();
++                    this._chunker = null;
++                    this._outgoingId = null;
++                    this._busy = false;
++                    Events.fire('set-progress', {peerId: this._peerId, progress: 1, status: 'wait'});
++                    Events.fire('notify-user', 'The receiver could not verify this transfer.');
++                }
++                break;
+             case 'request':
+                 this._onFilesTransferRequest(messageJSON);
+                 break;
+@@ -534,7 +557,7 @@ class Peer {
+                 this._onReceivedPartitionEnd(messageJSON);
+                 break;
+             case 'partition-received':
+-                this._sendNextPartition();
++                this._sendNextPartition(messageJSON);
+                 break;
+             case 'progress':
+                 this._onDownloadProgress(messageJSON.progress);
+@@ -543,7 +566,7 @@ class Peer {
+                 this._onFileTransferRequestResponded(messageJSON);
+                 break;
+             case 'file-transfer-complete':
+-                this._onFileTransferCompleted();
++                if (messageJSON.id === this._outgoingId && this._chunker?.isFileEnd()) this._onFileTransferCompleted();
+                 break;
+             case 'message-transfer-complete':
+                 this._onMessageTransferCompleted();
+@@ -558,25 +581,22 @@ class Peer {
+     }
+ 
+     _onFilesTransferRequest(request) {
+-        if (this._requestPending) {
+-            // Only accept one request at a time per peer
+-            this.sendJSON({type: 'files-transfer-response', accepted: false});
+-            return;
+-        }
+-        if (window.iOS && request.totalSize >= 200*1024*1024) {
+-            // iOS Safari can only put 400MB at once to memory.
+-            // Request to send them in chunks of 200MB instead:
+-            this.sendJSON({type: 'files-transfer-response', accepted: false, reason: 'ios-memory-limit'});
++        if (typeof request.id !== 'string' || !/^[0-9a-f-]{36}$/.test(request.id)) return;
++        if (this._requestPending || this._busy || this._filesRequested || request.version !== AzTransfer.version
++            || !AzTransfer.validBatch(request.header, request.totalSize) || this._seenTransfers?.has(request.id)) {
++            this.sendJSON({type: 'files-transfer-response', id: request.id, accepted: false});
+             return;
+         }
+-
++        this._seenTransfers ??= new Set();
++        if (this._seenTransfers.size === 256) this._seenTransfers.delete(this._seenTransfers.values().next().value);
++        this._seenTransfers.add(request.id);
++        request.thumbnailDataUrl = '';
++        request.imagesOnly = false;
+         this._requestPending = request;
+-
+-        if (this._autoAccept) {
+-            // auto accept if set via Edit Paired Devices Dialog
+-            this._respondToFileTransferRequest(true);
+-            return;
+-        }
++        const pendingId = request.id;
++        setTimeout(() => {
++            if (this._requestPending?.id === pendingId) this._respondToFileTransferRequest(false);
++        }, 60_000);
+ 
+         // default behavior: show user transfer request
+         Events.fire('files-transfer-request', {
+@@ -586,7 +606,8 @@ class Peer {
+     }
+ 
+     _respondToFileTransferRequest(accepted) {
+-        this.sendJSON({type: 'files-transfer-response', accepted: accepted});
++        if (!this._requestPending) return;
++        this.sendJSON({type: 'files-transfer-response', id: this._requestPending.id, accepted});
+         if (accepted) {
+             this._requestAccepted = this._requestPending;
+             this._totalBytesReceived = 0;
+@@ -597,30 +618,44 @@ class Peer {
+     }
+ 
+     _onFileHeader(header) {
+-        if (this._requestAccepted && this._requestAccepted.header.length) {
+-            this._lastProgress = 0;
+-            this._digester = new FileDigester({size: header.size, name: header.name, mime: header.mime},
+-                this._requestAccepted.totalSize,
+-                this._totalBytesReceived,
+-                fileBlob => this._onFileReceived(fileBlob)
+-            );
++        const accepted = this._requestAccepted;
++        if (!accepted || header.id !== accepted.id || this._digester || this._verifying) return;
++        const expected = accepted.header[0];
++        if (!expected || header.name !== expected.name || header.size !== expected.size || header.mime !== expected.mime) {
++            this._abortTransfer();
++            return;
+         }
++        this._lastProgress = 0;
++        if (expected.size === 0) {
++            void this._onFileReceived(new File([], expected.name, {type: expected.mime}));
++            return;
++        }
++        this._digester = new FileDigester(expected, accepted.totalSize, this._totalBytesReceived,
++            file => { void this._onFileReceived(file); });
+     }
+ 
+     _abortTransfer() {
+-        Events.fire('set-progress', {peerId: this._peerId, progress: 1, status: 'wait'});
+-        Events.fire('notify-user', Localization.getTranslation("notifications.files-incorrect"));
++        const id = this._requestAccepted?.id;
+         this._filesReceived = [];
+         this._requestAccepted = null;
+         this._digester = null;
+-        throw new Error("Received files differ from requested files. Abort!");
++        this._busy = false;
++        Events.fire('set-progress', {peerId: this._peerId, progress: 1, status: 'wait'});
++        Events.fire('notify-user', Localization.getTranslation("notifications.files-incorrect"));
++        if (id) this.sendJSON({type: 'az-cancel', id});
+     }
+ 
+     _onChunkReceived(chunk) {
+-        if(!this._digester || !(chunk.byteLength || chunk.size)) return;
++        const digester = this._digester;
++        const length = chunk.byteLength || chunk.size;
++        if (!digester || !length) return;
++        if (length > 64_000 || length > digester.remaining) {
++            this._abortTransfer();
++            return;
++        }
+ 
+-        this._digester.unchunk(chunk);
+-        const progress = this._digester.progress;
++        digester.unchunk(chunk);
++        const progress = digester.progress;
+ 
+         if (progress > 1) {
+             this._abortTransfer();
+@@ -639,35 +674,44 @@ class Peer {
+     }
+ 
+     async _onFileReceived(fileBlob) {
+-        const acceptedHeader = this._requestAccepted.header.shift();
+-        this._totalBytesReceived += fileBlob.size;
+-
+-        this.sendJSON({type: 'file-transfer-complete'});
+-
+-        const sameSize = fileBlob.size === acceptedHeader.size;
+-        const sameName = fileBlob.name === acceptedHeader.name
+-        if (!sameSize || !sameName) {
++        const request = this._requestAccepted;
++        const expected = request.header[0];
++        this._digester = null;
++        this._verifying = true;
++        let digest;
++        try {
++            digest = await AzTransfer.hash(fileBlob);
++        } catch {
++            // A failed hash computation is treated as an invalid transfer.
++        } finally {
++            this._verifying = false;
++        }
++        if (this._requestAccepted !== request) return;
++        if (digest !== expected.sha256 || fileBlob.size !== expected.size) {
+             this._abortTransfer();
++            return;
+         }
+ 
+-        // include for compatibility with 'Snapdrop & PairDrop for Android' app
+-        Events.fire('file-received', fileBlob);
+-
++        request.header.shift();
++        this._totalBytesReceived += fileBlob.size;
+         this._filesReceived.push(fileBlob);
+-        if (!this._requestAccepted.header.length) {
++        if (!request.header.length) {
++            const files = this._filesReceived;
+             this._busy = false;
+-            Events.fire('set-progress', {peerId: this._peerId, progress: 0, status: 'process'});
+-            Events.fire('files-received', {peerId: this._peerId, files: this._filesReceived, imagesOnly: this._requestAccepted.imagesOnly, totalSize: this._requestAccepted.totalSize});
+             this._filesReceived = [];
+             this._requestAccepted = null;
++            Events.fire('set-progress', {peerId: this._peerId, progress: 0, status: 'process'});
++            Events.fire('files-received', {peerId: this._peerId, files, imagesOnly: false, totalSize: request.totalSize});
+         }
++        this.sendJSON({type: 'file-transfer-complete', id: request.id});
+     }
+ 
+     _onFileTransferCompleted() {
+         this._chunker = null;
+         if (!this._filesQueue.length) {
+             this._busy = false;
+-            Events.fire('notify-user', Localization.getTranslation("notifications.file-transfer-completed"));
++            this._outgoingId = null;
++            Events.fire('notify-user', 'Receiver verified the file contents.');
+             Events.fire('files-sent'); // used by 'Snapdrop & PairDrop for Android' app
+         }
+         else {
+@@ -676,7 +720,9 @@ class Peer {
+     }
+ 
+     _onFileTransferRequestResponded(message) {
+-        if (!message.accepted) {
++        if (!this._filesRequested || message.id !== this._outgoingId) return;
++        if (message.accepted !== true) {
++            this._outgoingId = null;
+             Events.fire('set-progress', {peerId: this._peerId, progress: 1, status: 'wait'});
+             this._filesRequested = null;
+             if (message.reason === 'ios-memory-limit') {
+@@ -813,13 +859,6 @@ class RTCPeer extends Peer {
+         Events.fire('peer-connected', {peerId: this._peerId, connectionHash: this.getConnectionHash()});
+     }
+ 
+-    _onMessage(message) {
+-        if (typeof message === 'string') {
+-            console.log('RTC:', JSON.parse(message));
+-        }
+-        super._onMessage(message);
+-    }
+-
+     getConnectionHash() {
+         const localDescriptionLines = this._conn.localDescription.sdp.split("\r\n");
+         const remoteDescriptionLines = this._conn.remoteDescription.sdp.split("\r\n");
+@@ -1083,7 +1122,12 @@ class PeersManager {
+ 
+     async _onFilesSelected(message) {
+         let files = mime.addMissingMimeTypesToFiles([...message.files]);
+-        await this.peers[message.to].requestFileTransfer(files);
++        const peer = this.peers[message.to];
++        if (!peer) {
++            Events.fire('notify-user', 'The selected device disconnected.');
++            return;
++        }
++        await peer.requestFileTransfer(Array.from(files));
+     }
+ 
+     _onSendText(message) {
+@@ -1246,7 +1290,13 @@ class FileChunker {
+         this._reader.addEventListener('load', e => this._onChunkRead(e.target.result));
+     }
+ 
++    stop() {
++        this._stopped = true;
++        if (this._reader.readyState === FileReader.LOADING) this._reader.abort();
++    }
++
+     nextPartition() {
++        if (this._stopped) return;
+         this._partitionSize = 0;
+         this._readChunk();
+     }
+@@ -1257,6 +1307,7 @@ class FileChunker {
+     }
+ 
+     _onChunkRead(chunk) {
++        if (this._stopped) return;
+         this._offset += chunk.byteLength;
+         this._partitionSize += chunk.byteLength;
+         this._onChunk(chunk);
+@@ -1295,6 +1346,10 @@ class FileDigester {
+         this._callback = callback;
+     }
+ 
++    get remaining() {
++        return this._size - this._bytesReceived;
++    }
++
+     unchunk(chunk) {
+         this._buffer.push(chunk);
+         this._bytesReceived += chunk.byteLength || chunk.size;
+diff --git a/web/public/scripts/ui-main.js b/web/public/scripts/ui-main.js
+index 1af7c37..4fcfc68 100644
+--- a/web/public/scripts/ui-main.js
++++ b/web/public/scripts/ui-main.js
+@@ -29,7 +29,7 @@ class ThemeUI {
+         this.$themeDarkBtn = document.getElementById('theme-dark');
+ 
+         let currentTheme = this.getCurrentTheme();
+-        if (currentTheme === 'dark') {
++        if (!currentTheme || currentTheme === 'dark') {
+             this.setModeToDark();
+         } else if (currentTheme === 'light') {
+             this.setModeToLight();
+@@ -103,7 +103,7 @@ class ThemeUI {
+         else if (this.prefersLightTheme) {
+             document.body.classList.add('light-theme');
+         }
+-        localStorage.removeItem('theme');
++        this.setCurrentTheme('auto');
+ 
+         this.$themeAutoBtn.classList.add("selected");
+         this.$themeLightBtn.classList.remove("selected");
+diff --git a/web/public/scripts/ui.js b/web/public/scripts/ui.js
+index 42da3bc..d8de619 100644
+--- a/web/public/scripts/ui.js
++++ b/web/public/scripts/ui.js
+@@ -390,10 +390,7 @@ class PeersUI {
+         const text = this.shareMode.text;
+ 
+         if (files.length > 0) {
+-            Events.fire('files-selected', {
+-                files: files,
+-                to: peerId
+-            });
++            AzSend.stage(files, this._peer);
+         }
+         else if (text.length > 0) {
+             Events.fire('send-text', {
+@@ -605,11 +602,8 @@ class PeerUI {
+ 
+         if (files.length === 0) return;
+ 
+-        Events.fire('files-selected', {
+-            files: files,
+-            to: this._peer.id
+-        });
+-        $input.files = null; // reset input
++        AzSend.stage(files, this._peer);
++        $input.value = '';
+     }
+ 
+     setProgress(progress, status) {
+@@ -656,10 +650,7 @@ class PeerUI {
+         const text = e.dataTransfer.getData("text");
+ 
+         if (files.length > 0) {
+-            Events.fire('files-selected', {
+-                files: files,
+-                to: peerId
+-            });
++            AzSend.stage(files, this._peer);
+         }
+         else if (text.length > 0) {
+             Events.fire('send-text', {
+diff --git a/web/public/service-worker.js b/web/public/service-worker.js
+index 3bfa858..2332d60 100644
+--- a/web/public/service-worker.js
++++ b/web/public/service-worker.js
+@@ -1,5 +1,5 @@
+-const cacheVersion = 'v1.11.3';
+-const cacheTitle = `pairdrop-cache-${cacheVersion}`;
++const cacheVersion = 'az-preview-1';
++const cacheTitle = `azdrop-cache-${cacheVersion}`;
+ const relativePathsToCache = [
+     './',
+     'index.html',
+@@ -10,6 +10,8 @@ const relativePathsToCache = [
+     'scripts/localization.js',
+     'scripts/main.js',
+     'scripts/network.js',
++    'scripts/az-transfer.js',
++    'scripts/az-send.js',
+     'scripts/persistent-storage.js',
+     'scripts/ui.js',
+     'scripts/ui-main.js',
+diff --git a/web/public/styles/styles-main.css b/web/public/styles/styles-main.css
+index 32ffc46..ed4bc35 100644
+--- a/web/public/styles/styles-main.css
++++ b/web/public/styles/styles-main.css
+@@ -666,7 +666,7 @@ x-dialog:not([show]) x-background {
+ }
+ 
+ .btn-dark {
+-    background-color: #262628;
++    background-color: #28302E;
+ }
+ 
+ .btn-primary {
+@@ -930,7 +930,7 @@ x-peers:empty~x-instructions {
+ /* Default colors */
+ body {
+     /* Constant colors */
+-    --primary-color: #4285f4;
++    --primary-color: #486500;
+     --paired-device-color: #00a69c;
+     --public-room-color: #ed9d01;
+     --accent-color: var(--primary-color);
+@@ -956,10 +956,10 @@ body {
+     --lt-shadow-color-dialog-cover-rgb: 242,242,242;
+ 
+     /* Dark theme colors */
+-    --dt-text-color: 238,238,238;
+-    --dt-dialog-bg-color: #141414;
+-    --dt-bg-color: 0,0,0;
+-    --dt-bg-color-secondary: #262628;
++    --dt-text-color: 245,247,245;
++    --dt-dialog-bg-color: #28302E;
++    --dt-bg-color: 21,26,27;
++    --dt-bg-color-secondary: #28302E;
+     --dt-border-color: #757575;
+     --dt-badge-color: #757575;
+     --dt-lang-hr-color: #404040;
+@@ -988,6 +988,7 @@ body {
+ 
+ /* Dark theme colors */
+ body.dark-theme {
++    --primary-color: #B7F34C;
+     --text-color: var(--dt-text-color);
+     --dialog-bg-color: var(--dt-dialog-bg-color);
+     --bg-color: var(--dt-bg-color);
+@@ -1115,3 +1116,43 @@ See note here: https://developer.mozilla.org/en-US/docs/Web/CSS/user-select */
+     user-select: text;
+ }
+ 
++
++.az-brand {
++    position: absolute;
++    top: max(14px, env(safe-area-inset-top));
++    left: max(16px, env(safe-area-inset-left));
++    display: flex;
++    align-items: center;
++    gap: 10px;
++    z-index: 1;
++    pointer-events: none;
++}
++.az-brand img { width: 38px; height: 38px; border-radius: 11px; }
++.az-brand small { display: block; font-size: 11px; }
++.az-send {
++    width: min(360px, calc(100vw - 32px));
++    padding: 22px;
++    color: rgb(var(--text-color));
++    background: var(--dialog-bg-color);
++    border: 1px solid var(--border-color);
++    border-radius: 18px;
++}
++.az-send::backdrop { background: #0008; }
++.az-send form { display: flex; justify-content: flex-end; gap: 10px; }
++.az-send button { min-height: 44px; padding: 0 16px; border-radius: 12px; }
++.az-flick {
++    touch-action: none;
++    user-select: none;
++    text-align: center;
++    border: 1px solid var(--primary-color);
++    color: var(--primary-color);
++    border-radius: 14px;
++    padding: 32px 12px;
++    margin: 16px 0;
++}
++@media (max-width: 550px) {
++    .az-brand { position: static; margin: 8px 16px 0; align-self: flex-start; }
++}
++@media (prefers-reduced-motion: reduce) {
++    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
++}
+diff --git a/web/server/index.js b/web/server/index.js
+index 9f5d7b8..0f070e8 100644
+--- a/web/server/index.js
++++ b/web/server/index.js
+@@ -37,18 +37,12 @@ conf.debugMode = process.env.DEBUG_MODE === "true";
+ 
+ conf.port = process.env.PORT || 3000;
+ 
+-conf.wsFallback = process.argv.includes('--include-ws-fallback') || process.env.WS_FALLBACK === "true";
++conf.wsFallback = false;
++conf.publicOrigin = process.env.AZ_PUBLIC_ORIGIN || null;
+ 
+ conf.rtcConfig = process.env.RTC_CONFIG && process.env.RTC_CONFIG !== "false"
+     ? JSON.parse(fs.readFileSync(process.env.RTC_CONFIG, 'utf8'))
+-    : {
+-        "sdpSemantics": "unified-plan",
+-        "iceServers": [
+-            {
+-                "urls": "stun:stun.l.google.com:19302"
+-            }
+-        ]
+-    };
++    : { iceServers: [] };
+ 
+ 
+ conf.signalingServer = process.env.SIGNALING_SERVER && process.env.SIGNALING_SERVER !== "false"
+@@ -105,7 +99,13 @@ conf.buttons = {
+ // Evaluate arguments for deployment with Node.js only
+ conf.autoStart = process.argv.includes('--auto-restart');
+ 
+-conf.localhostOnly = process.argv.includes('--localhost-only');
++conf.localhostOnly = true;
++if (conf.publicOrigin) {
++    const origin = new URL(conf.publicOrigin);
++    if (origin.protocol !== 'https:' || origin.origin !== conf.publicOrigin) {
++        throw new Error('AZ_PUBLIC_ORIGIN must be an HTTPS origin without a trailing slash.');
++    }
++}
+ 
+ 
+ // Validate configuration
+@@ -120,6 +120,7 @@ if (conf.ipv6Localize) {
+         conf.ipv6Localize === 1 ? "segment" : "segments");
+ }
+ 
++if (conf.signalingServer) throw new Error('External signaling servers are disabled in this preview.');
+ if (conf.signalingServer) {
+     const isValidUrl = /[a-z|0-9|\-._~:\/?#\[\]@!$&'()*+,;=]+$/.test(conf.signalingServer);
+     const containsProtocol = /:\/\//.test(conf.signalingServer)
+diff --git a/web/server/peer.js b/web/server/peer.js
+index 2db112b..d331c44 100644
+--- a/web/server/peer.js
++++ b/web/server/peer.js
+@@ -42,15 +42,7 @@ export default class Peer {
+     }
+ 
+     _setIP(request) {
+-        if (request.headers['cf-connecting-ip']) {
+-            this.ip = request.headers['cf-connecting-ip'].split(/\s*,\s*/)[0];
+-        }
+-        else if (request.headers['x-forwarded-for']) {
+-            this.ip = request.headers['x-forwarded-for'].split(/\s*,\s*/)[0];
+-        }
+-        else {
+-            this.ip = request.socket.remoteAddress ?? '';
+-        }
++        this.ip = request.socket.remoteAddress ?? '';
+ 
+         // remove the prefix used for IPv4-translated addresses
+         if (this.ip.substring(0,7) === "::ffff:") {
+diff --git a/web/server/server.js b/web/server/server.js
+index d249189..4ddb96e 100644
+--- a/web/server/server.js
++++ b/web/server/server.js
+@@ -8,6 +8,15 @@ export default class PairDropServer {
+ 
+     constructor(conf) {
+         const app = express();
++        app.disable('x-powered-by');
++        app.use((_request, response, next) => {
++            response.set({
++                'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' " + (conf.publicOrigin ? conf.publicOrigin.replace(/^https:/, 'wss:') : "ws://127.0.0.1:" + conf.port + " ws://localhost:" + conf.port) + "; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
++                'X-Content-Type-Options': 'nosniff',
++                'Referrer-Policy': 'no-referrer'
++            });
++            next();
++        });
+ 
+         if (conf.rateLimit) {
+             const limiter = RateLimit({
+@@ -19,14 +28,6 @@ export default class PairDropServer {
+             })
+ 
+             app.use(limiter);
+-            // ensure correct client ip and not the ip of the reverse proxy is used for rate limiting
+-            // see https://express-rate-limit.mintlify.app/guides/troubleshooting-proxy-issues
+-
+-            app.set('trust proxy', conf.rateLimit);
+-
+-            if (!conf.debugMode) {
+-                console.log("Use DEBUG_MODE=true to find correct number for RATE_LIMIT.");
+-            }
+         }
+ 
+         const __filename = fileURLToPath(import.meta.url);
+diff --git a/web/server/ws-server.js b/web/server/ws-server.js
+index da24375..e5064a4 100644
+--- a/web/server/ws-server.js
++++ b/web/server/ws-server.js
+@@ -11,10 +11,17 @@ export default class PairDropWsServer {
+ 
+         this._rooms = {}; // { roomId: peers[] }
+ 
+-        this._roomSecrets = {}; // { pairKey: roomSecret }
++        this._roomSecrets = Object.create(null); // { pairKey: roomSecret }
+         this._keepAliveTimers = {};
+ 
+-        this._wss = new WebSocketServer({ server });
++        this._wss = new WebSocketServer({
++            server,
++            maxPayload: 256 * 1024,
++            verifyClient: ({ origin }) => this._wss.clients.size < 64 && (
++                conf.publicOrigin ? origin === conf.publicOrigin
++                    : origin === `http://127.0.0.1:${conf.port}` || origin === `http://localhost:${conf.port}`
++            )
++        });
+         this._wss.on('connection', (socket, request) => this._onConnection(new Peer(socket, request, conf)));
+     }
+ 
+@@ -51,6 +58,8 @@ export default class PairDropWsServer {
+             return;
+         }
+ 
++        if (!message || typeof message !== 'object' || typeof message.type !== 'string') return;
++
+         switch (message.type) {
+             case 'disconnect':
+                 this._onDisconnect(sender);
+@@ -183,6 +192,10 @@ export default class PairDropWsServer {
+     }
+ 
+     _onPairDeviceInitiate(sender) {
++        if (sender.rateLimitReached()) {
++            this._send(sender, {type: 'join-key-rate-limit'});
++            return;
++        }
+         let roomSecret = randomizer.getRandomString(256);
+         let pairKey = this._createPairKey(sender, roomSecret);
+ 
+@@ -205,7 +218,8 @@ export default class PairDropWsServer {
+             return;
+         }
+ 
+-        if (!this._roomSecrets[message.pairKey] || sender.id === this._roomSecrets[message.pairKey].creator.id) {
++        if (typeof message.pairKey !== 'string' || !/^\d{6}$/.test(message.pairKey)
++            || !this._roomSecrets[message.pairKey] || sender.id === this._roomSecrets[message.pairKey].creator.id) {
+             this._send(sender, { type: 'pair-device-join-key-invalid' });
+             return;
+         }
+@@ -291,12 +305,16 @@ export default class PairDropWsServer {
+         let pairKey;
+         do {
+             // get randomInt until keyRoom not occupied
+-            pairKey = crypto.randomInt(1000000, 1999999).toString().substring(1); // include numbers with leading 0s
++            pairKey = crypto.randomInt(1_000_000).toString().padStart(6, '0'); // include numbers with leading 0s
+         } while (pairKey in this._roomSecrets)
+ 
+         this._roomSecrets[pairKey] = {
+             roomSecret: roomSecret,
+-            creator: creator
++            creator,
++            timer: setTimeout(() => {
++                this._removePairKey(pairKey);
++                this._send(creator, {type: 'pair-device-canceled', pairKey});
++            }, 120_000)
+         }
+ 
+         return pairKey;
+@@ -304,7 +322,8 @@ export default class PairDropWsServer {
+ 
+     _removePairKey(pairKey) {
+         if (pairKey in this._roomSecrets) {
+-            this._roomSecrets[pairKey].creator.pairKey = null
++            clearTimeout(this._roomSecrets[pairKey].timer);
++            this._roomSecrets[pairKey].creator.pairKey = null;
+             delete this._roomSecrets[pairKey];
+         }
+     }
